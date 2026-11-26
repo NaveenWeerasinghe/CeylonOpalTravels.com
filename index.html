@@ -174,48 +174,18 @@ https://templatemo.com/tm-583-festava-live
         </section>
 
 
-        <section class="about-section section-padding" id="section_2">
-            <div class="container">
-                <div class="row">
 
-                    <div class="col-lg-6 col-12 mb-4 mb-lg-0 d-flex align-items-center">
-                        <div class="services-info">
-                            <h2 class="text-white mb-4">About Ceylon Opal Travels</h2>
 
-                            <p class="text-white">Welcome to Ceylon Opal Travels. We specialize in crafting tailor-made, unforgettable journeys across Sri Lanka. From golden beaches and lush tea estates to ancient heritage sites and wildlife safaris, we handle every detail so you can experience paradise effortlessly.</p>
 
-                            <h6 class="text-white mt-4">🌴 Tailor-Made & Private Itineraries</h6>
 
-                            <p class="text-white">Every traveler is unique. We customize every aspect of your tour—from luxury vehicles and private drivers to handpicked hotels—matching your exact pace, budget, and preference.</p>
 
-                            <h6 class="text-white mt-4">⭐ 24/7 Dedicated Local Support</h6>
 
-                            <p class="text-white">From the moment you land at Colombo Airport until your flight home, our team provides seamless round-the-clock assistance for a stress-free holiday.</p>
-                        </div>
-                    </div>
 
-                    <div class="col-lg-6 col-12">
-                        <div class="about-text-wrap">
-                            <img src="images/pexels-alexander-suhorucov-6457579.jpg" class="about-image img-fluid">
 
-                            <!-- <div class="about-text-info d-flex">
-                                <div class="d-flex">
-                                    <i class="about-text-icon bi-person"></i>
-                                </div>
 
 
-                                <div class="ms-4">
-                                    <h3>a happy moment</h3>
 
-                                    <p class="mb-0">your amazing festival experience with us</p>
-                                </div>
-                            </div> -->
-                        </div>
-                    </div>
 
-                </div>
-            </div>
-        </section>
 
 
 
@@ -223,44 +193,11 @@ https://templatemo.com/tm-583-festava-live
 
 
 
-<div class="slider">
 
-  <!-- Blurred background layer -->
-  <div class="slider-bg"></div>
 
-  <!-- Image carousel -->
-  <div class="slide-track">
 
-    <!-- Original images -->
-    <div class="slide"><img src="./images/artists/1.jpeg" alt="Artist 1"></div>
-    <div class="slide"><img src="./images/artists/2.jpeg" alt="Artist 2"></div>
-    <div class="slide"><img src="./images/artists/3.jpeg" alt="Artist 3"></div>
-    <div class="slide"><img src="./images/artists/4.jpeg" alt="Artist 4"></div>
-    <div class="slide"><img src="./images/artists/5.jpeg" alt="Artist 5"></div>
-    <div class="slide"><img src="./images/artists/6.jpeg" alt="Artist 6"></div>
-    <div class="slide"><img src="./images/artists/7.jpeg" alt="Artist 7"></div>
-    <div class="slide"><img src="./images/artists/8.jpeg" alt="Artist 8"></div>
-    <div class="slide"><img src="./images/artists/9.jpeg" alt="Artist 9"></div>
-    <div class="slide"><img src="./images/artists/10.jpeg" alt="Artist 10"></div>
-    <div class="slide"><img src="./images/artists/11.jpeg" alt="Artist 11"></div>
-    <div class="slide"><img src="./images/artists/12.jpeg" alt="Artist 12"></div>
 
-    <!-- Duplicate images -->
-    <div class="slide"><img src="./images/artists/1.jpeg" alt="Artist 1"></div>
-    <div class="slide"><img src="./images/artists/2.jpeg" alt="Artist 2"></div>
-    <div class="slide"><img src="./images/artists/3.jpeg" alt="Artist 3"></div>
-    <div class="slide"><img src="./images/artists/4.jpeg" alt="Artist 4"></div>
-    <div class="slide"><img src="./images/artists/5.jpeg" alt="Artist 5"></div>
-    <div class="slide"><img src="./images/artists/6.jpeg" alt="Artist 6"></div>
-    <div class="slide"><img src="./images/artists/7.jpeg" alt="Artist 7"></div>
-    <div class="slide"><img src="./images/artists/8.jpeg" alt="Artist 8"></div>
-    <div class="slide"><img src="./images/artists/9.jpeg" alt="Artist 9"></div>
-    <div class="slide"><img src="./images/artists/10.jpeg" alt="Artist 10"></div>
-    <div class="slide"><img src="./images/artists/11.jpeg" alt="Artist 11"></div>
-    <div class="slide"><img src="./images/artists/12.jpeg" alt="Artist 12"></div>
 
-  </div>
-</div>
 
 
 
@@ -269,75 +206,6 @@ https://templatemo.com/tm-583-festava-live
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Featured Destinations in Sri Lanka</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -359,8 +227,42 @@ https://templatemo.com/tm-583-festava-live
     position: relative;
     overflow: hidden;
     isolation: isolate;
-    background: var(--bg);
+    /* cozy base: warm lamp glows on a deep chestnut night */
+    background:
+      radial-gradient(55% 45% at 10% 6%,  rgba(255,160,70,.26), transparent 70%),
+      radial-gradient(45% 40% at 92% 18%, rgba(224,104,62,.20), transparent 70%),
+      radial-gradient(60% 45% at 50% 102%, rgba(255,190,100,.18), transparent 70%),
+      radial-gradient(40% 35% at 85% 70%, rgba(150,80,50,.18), transparent 70%),
+      linear-gradient(180deg, #1c130d 0%, #140f0b 100%);
   }
+
+  /* travel-map layer: contour lines, dotted route, compass */
+  .dst-travel { position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .9; }
+  .dst-travel svg { width: 100%; height: 100%; display: block; }
+  .dst-route { animation: dst-route 40s linear infinite; }
+  @keyframes dst-route { to { stroke-dashoffset: -400; } }
+  @media (prefers-reduced-motion: reduce) { .dst-route { animation: none; } }
+
+  /* soft lantern lights that gently twinkle */
+  .dst::before {
+    content: "";
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    --d: rgba(255,200,120,.55), rgba(255,190,110,.16) 7px, transparent 16px;
+    background:
+      radial-gradient(circle at  6% 18%, var(--d)),
+      radial-gradient(circle at 17% 62%, var(--d)),
+      radial-gradient(circle at 28% 9%,  var(--d)),
+      radial-gradient(circle at 41% 83%, var(--d)),
+      radial-gradient(circle at 53% 14%, var(--d)),
+      radial-gradient(circle at 64% 55%, var(--d)),
+      radial-gradient(circle at 76% 8%,  var(--d)),
+      radial-gradient(circle at 88% 47%, var(--d)),
+      radial-gradient(circle at 95% 86%, var(--d)),
+      radial-gradient(circle at 34% 42%, var(--d));
+    animation: dst-twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes dst-twinkle { from { opacity: .45; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .dst::before { animation: none; } }
 
   /* ---------- Blurred background that follows the hovered card ---------- */
   .dst-amb {
@@ -387,8 +289,9 @@ https://templatemo.com/tm-583-festava-live
   .dst::after {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
-      linear-gradient(to bottom, var(--bg) 0%, transparent 16%, transparent 84%, var(--bg) 100%),
-      radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(18,14,11,.8) 100%);
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .65  0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      linear-gradient(to bottom, var(--bg) 0%, transparent 14%, transparent 86%, var(--bg) 100%),
+      radial-gradient(ellipse at 50% 45%, transparent 40%, rgba(18,14,11,.55) 100%);
   }
 
   .dst-inner { max-width: 1280px; margin: 0 auto; padding: 110px 28px 120px; }
@@ -446,8 +349,14 @@ https://templatemo.com/tm-583-festava-live
     color: var(--text);
     background: linear-gradient(160deg,#5a3b2e,#2a2018);
     isolation: isolate;
-    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
-    transition: transform .25s ease-out, box-shadow .4s;
+    --srx: 0deg; --sry: 0deg; --srz: 0deg;   /* set by scroll script */
+    transform: perspective(1000px)
+               rotateX(calc(var(--rx) + var(--srx)))
+               rotateY(calc(var(--ry) + var(--sry)))
+               rotateZ(var(--srz))
+               scale(var(--ss, 1));
+    transition: transform .2s ease-out, box-shadow .4s;
+    will-change: transform;
     box-shadow: 0 20px 40px -20px rgba(0,0,0,.8);
     animation: dst-in .8s cubic-bezier(.2,.7,.2,1) both;
   }
@@ -551,6 +460,50 @@ https://templatemo.com/tm-583-festava-live
     .dst-card { animation: none; transition: none; transform: none !important; }
     .dst-img, .dst-amb, .dst-more, .dst-text { transition: none; }
   }
+
+  /* ============ LIGHT COZY THEME ============ */
+  body { background: #fbf1e3; color: #2a1c12; }
+  .dst { background: linear-gradient(180deg, #fdf6ea 0%, #faecd9 55%, #f7e6d0 100%); }
+  .dst::before, .dst-amb { display: none; }
+  /* soft warm grain on top of everything in the background */
+  .dst::after {
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .28  0 0 0 0 .12  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .dst .dst-title { color: #2a1c12 !important; }
+  .dst .dst-intro { color: #6b5a49 !important; }
+  .dst-credit, .dst-credit a { color: #9a8a76; }
+
+  /* drifting colour blobs (they also move with scroll) */
+  .dst-blobs { position: absolute; inset: -140px 0; z-index: -1; pointer-events: none; translate: 0 calc(var(--sy, 0) * -.14px); }
+  .dst-blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .6; animation: dst-drift 24s ease-in-out infinite alternate; }
+  .dst-blob--1 { width: 560px; height: 560px; left: -120px; top: 8%;  background: #ffc79c; }
+  .dst-blob--2 { width: 480px; height: 480px; right: -100px; top: 16%; background: #ffe3a1; animation-duration: 30s; animation-delay: -8s; }
+  .dst-blob--3 { width: 620px; height: 620px; left: 32%; bottom: 0;    background: #f5b3a0; opacity: .5; animation-duration: 28s; animation-delay: -14s; }
+  .dst-blob--4 { width: 420px; height: 420px; right: 12%; bottom: 12%; background: #cfe3cf; opacity: .55; animation-duration: 34s; }
+  @keyframes dst-drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(60px, -40px) scale(1.12); }
+    100% { transform: translate(-40px, 50px) scale(.94); }
+  }
+
+  /* travel map: terracotta lines, slower parallax than the blobs */
+  .dst-travel { opacity: 1; translate: 0 calc(var(--sy, 0) * .08px); }
+  .dst-travel g[stroke-opacity] { stroke: #c9733a; stroke-opacity: .22; }
+  .dst-route { stroke: #d9702f; stroke-opacity: .65; }
+  .dst-travel text { fill: #b8672f; }
+
+  /* cards fade and rise as they scroll into view */
+  .dst.dst-js .dst-card { animation: none; opacity: 0; }
+  .dst.dst-js .dst-card.is-in { animation: dst-in .9s cubic-bezier(.2,.7,.2,1) both; }
+
+  .dst-card { box-shadow: 0 22px 40px -22px rgba(90, 52, 20, .5); }
+  .dst-card:hover, .dst-card:focus-visible { box-shadow: 0 30px 56px -22px rgba(90, 52, 20, .6), 0 0 0 2px #ff9f43; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dst-blob { animation: none; }
+    .dst-blobs, .dst-travel { translate: none; }
+  }
 </style>
 </head>
 
@@ -558,6 +511,62 @@ https://templatemo.com/tm-583-festava-live
 
 <!-- ============ COPY FROM HERE ============ -->
 <section class="dst" aria-labelledby="dst-title">
+
+  <!-- drifting colour blobs -->
+  <div class="dst-blobs" aria-hidden="true">
+    <span class="dst-blob dst-blob--1"></span>
+    <span class="dst-blob dst-blob--2"></span>
+    <span class="dst-blob dst-blob--3"></span>
+    <span class="dst-blob dst-blob--4"></span>
+  </div>
+
+  <!-- travel map background: topographic lines, dotted route with pins, compass -->
+  <div class="dst-travel" aria-hidden="true">
+    <svg viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="dst-blob" d="M0,-120 C70,-130 130,-70 125,0 C120,75 60,125 -10,118 C-85,110 -130,50 -122,-15 C-115,-80 -60,-112 0,-120Z"/>
+        <marker id="dst-pin" viewBox="0 0 24 24" refX="12" refY="12" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="4" fill="#ffb454" fill-opacity=".9"/>
+          <circle cx="12" cy="12" r="10" fill="none" stroke="#ffb454" stroke-opacity=".45" stroke-width="1.5"/>
+        </marker>
+      </defs>
+
+      <!-- contour lines (bottom-left hill) -->
+      <g fill="none" stroke="#ffb454" stroke-opacity=".13" stroke-width="1.4" transform="translate(230 820) rotate(-12)">
+        <use href="#dst-blob" transform="scale(.7)"/>
+        <use href="#dst-blob" transform="scale(1.1) rotate(8)"/>
+        <use href="#dst-blob" transform="scale(1.55) rotate(-6)"/>
+        <use href="#dst-blob" transform="scale(2.05) rotate(10)"/>
+        <use href="#dst-blob" transform="scale(2.6) rotate(-4)"/>
+        <use href="#dst-blob" transform="scale(3.2) rotate(6)"/>
+      </g>
+      <!-- contour lines (top-right hill) -->
+      <g fill="none" stroke="#ffb454" stroke-opacity=".11" stroke-width="1.4" transform="translate(1230 190) rotate(20)">
+        <use href="#dst-blob" transform="scale(.6)"/>
+        <use href="#dst-blob" transform="scale(1) rotate(-9)"/>
+        <use href="#dst-blob" transform="scale(1.45) rotate(7)"/>
+        <use href="#dst-blob" transform="scale(1.95) rotate(-5)"/>
+        <use href="#dst-blob" transform="scale(2.5) rotate(9)"/>
+      </g>
+
+      <!-- dotted travel route with pins -->
+      <path class="dst-route" d="M -20 760 C 220 620, 330 880, 560 700 S 900 420, 1100 560 S 1380 300, 1470 380"
+            fill="none" stroke="#ffb454" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"
+            stroke-dasharray="1 14"
+            marker-start="url(#dst-pin)" marker-mid="url(#dst-pin)" marker-end="url(#dst-pin)"/>
+
+      <!-- compass -->
+      <g transform="translate(1280 150)" fill="none" stroke="#ffb454" stroke-opacity=".3" stroke-width="1.3">
+        <circle r="50"/>
+        <circle r="42" stroke-dasharray="2 5"/>
+        <polygon points="0,-38 7,-7 38,0 7,7 0,38 -7,7 -38,0 -7,-7"/>
+        <text y="-60" text-anchor="middle" fill="#ffb454" fill-opacity=".45" stroke="none" font-family="Figtree, sans-serif" font-size="14" font-weight="600">N</text>
+      </g>
+
+      <!-- coordinates of Sri Lanka -->
+      <text x="1400" y="960" text-anchor="end" fill="#ffb454" fill-opacity=".4" font-family="Figtree, sans-serif" font-size="15" letter-spacing="2">7.8731° N, 80.7718° E</text>
+    </svg>
+  </div>
 
   <!-- blurred backgrounds -->
   <img class="dst-amb dst-amb--1" src="images/sigiriya.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Sigiriya_Fortress%2C_Sri_Lanka.jpg/960px-Sigiriya_Fortress%2C_Sri_Lanka.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Sigiriya_Fortress%2C_Sri_Lanka.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/5/5d/Sigiriya_Fortress%2C_Sri_Lanka.jpg" alt="" aria-hidden="true">
@@ -702,11 +711,393 @@ https://templatemo.com/tm-583-festava-live
       });
     });
   })();
-</script>
-<!-- ============ COPY UNTIL HERE ============ -->
 
-</body>
-</html>
+  /* scroll effects: parallax background + cards reveal on scroll */
+  (function () {
+    var sec = document.querySelector('.dst');
+    if (!sec) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cards = sec.querySelectorAll('.dst-card');
+
+    if (!reduce && 'IntersectionObserver' in window) {
+      sec.classList.add('dst-js');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var c = e.target;
+          c.style.animationDelay = ((Array.prototype.indexOf.call(cards, c) % 4) * 0.12) + 's';
+          c.classList.add('is-in');
+          io.unobserve(c);
+        });
+      }, { threshold: 0.15 });
+      cards.forEach(function (c) { io.observe(c); });
+    }
+
+    if (!reduce) {
+      var ticking = false;
+      var update = function () {
+        var vh = innerHeight;
+        sec.style.setProperty('--sy', (-sec.getBoundingClientRect().top).toFixed(1));
+
+        /* scroll rotation: cards lean back when entering from the bottom,
+           lie flat in the middle of the screen, lean forward when leaving at the top */
+        cards.forEach(function (c, i) {
+          var r = c.getBoundingClientRect();
+          var t = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2);   /* -1 (top) .. 1 (bottom) */
+          t = Math.max(-1, Math.min(1, t * 1.3));                               /* reach full effect sooner */
+          var dir = (i % 2 === 0) ? 1 : -1;                                     /* neighbours turn opposite ways */
+          c.style.setProperty('--srx', (t * 50).toFixed(2) + 'deg');            /* lean back / forward */
+          c.style.setProperty('--sry', (t * dir * 38).toFixed(2) + 'deg');      /* turn sideways */
+          c.style.setProperty('--srz', (t * dir * 7).toFixed(2) + 'deg');       /* twist */
+          c.style.setProperty('--ss', (1 - Math.abs(t) * 0.16).toFixed(3));     /* shrink at the edges */
+        });
+        ticking = false;
+      };
+      addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      addEventListener('resize', update);
+      update();
+    }
+  })();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <div class="slider">
+
+  <!-- Blurred background layer -->
+  <div class="slider-bg"></div>
+
+  <!-- Image carousel -->
+  <div class="slide-track">
+
+    <!-- Original images -->
+    <div class="slide"><img src="./images/artists/1.jpeg" alt="Artist 1"></div>
+    <div class="slide"><img src="./images/artists/2.jpeg" alt="Artist 2"></div>
+    <div class="slide"><img src="./images/artists/3.jpeg" alt="Artist 3"></div>
+    <div class="slide"><img src="./images/artists/4.jpeg" alt="Artist 4"></div>
+    <div class="slide"><img src="./images/artists/5.jpeg" alt="Artist 5"></div>
+    <div class="slide"><img src="./images/artists/6.jpeg" alt="Artist 6"></div>
+    <div class="slide"><img src="./images/artists/7.jpeg" alt="Artist 7"></div>
+    <div class="slide"><img src="./images/artists/8.jpeg" alt="Artist 8"></div>
+    <div class="slide"><img src="./images/artists/9.jpeg" alt="Artist 9"></div>
+    <div class="slide"><img src="./images/artists/10.jpeg" alt="Artist 10"></div>
+    <div class="slide"><img src="./images/artists/11.jpeg" alt="Artist 11"></div>
+    <div class="slide"><img src="./images/artists/12.jpeg" alt="Artist 12"></div>
+
+    <!-- Duplicate images -->
+    <div class="slide"><img src="./images/artists/1.jpeg" alt="Artist 1"></div>
+    <div class="slide"><img src="./images/artists/2.jpeg" alt="Artist 2"></div>
+    <div class="slide"><img src="./images/artists/3.jpeg" alt="Artist 3"></div>
+    <div class="slide"><img src="./images/artists/4.jpeg" alt="Artist 4"></div>
+    <div class="slide"><img src="./images/artists/5.jpeg" alt="Artist 5"></div>
+    <div class="slide"><img src="./images/artists/6.jpeg" alt="Artist 6"></div>
+    <div class="slide"><img src="./images/artists/7.jpeg" alt="Artist 7"></div>
+    <div class="slide"><img src="./images/artists/8.jpeg" alt="Artist 8"></div>
+    <div class="slide"><img src="./images/artists/9.jpeg" alt="Artist 9"></div>
+    <div class="slide"><img src="./images/artists/10.jpeg" alt="Artist 10"></div>
+    <div class="slide"><img src="./images/artists/11.jpeg" alt="Artist 11"></div>
+    <div class="slide"><img src="./images/artists/12.jpeg" alt="Artist 12"></div>
+
+  </div>
+</div>
+
+
+        <section class="about-section section-padding" id="section_2">
+            <div class="container">
+                <div class="row">
+
+                    <div class="col-lg-6 col-12 mb-4 mb-lg-0 d-flex align-items-center">
+                        <div class="services-info">
+                            <h2 class="text-white mb-4">About Ceylon Opal Travels</h2>
+
+                            <p class="text-white">Welcome to Ceylon Opal Travels. We specialize in crafting tailor-made, unforgettable journeys across Sri Lanka. From golden beaches and lush tea estates to ancient heritage sites and wildlife safaris, we handle every detail so you can experience paradise effortlessly.</p>
+
+                            <h6 class="text-white mt-4">🌴 Tailor-Made & Private Itineraries</h6>
+
+                            <p class="text-white">Every traveler is unique. We customize every aspect of your tour—from luxury vehicles and private drivers to handpicked hotels—matching your exact pace, budget, and preference.</p>
+
+                            <h6 class="text-white mt-4">⭐ 24/7 Dedicated Local Support</h6>
+
+                            <p class="text-white">From the moment you land at Colombo Airport until your flight home, our team provides seamless round-the-clock assistance for a stress-free holiday.</p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6 col-12">
+                        <div class="about-text-wrap">
+                            <img src="images/pexels-alexander-suhorucov-6457579.jpg" class="about-image img-fluid">
+
+                            <!-- <div class="about-text-info d-flex">
+                                <div class="d-flex">
+                                    <i class="about-text-icon bi-person"></i>
+                                </div>
+
+
+                                <div class="ms-4">
+                                    <h3>a happy moment</h3>
+
+                                    <p class="mb-0">your amazing festival experience with us</p>
+                                </div>
+                            </div> -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+
+
+
+
+
+
+
 
 
 
@@ -1507,6 +1898,7 @@ https://templatemo.com/tm-583-festava-live
     object-position: center;
     display: block;
     transition: transform 0.3s ease;
+    border-radius: 50px;
 }
 
 /* Hover effect */
