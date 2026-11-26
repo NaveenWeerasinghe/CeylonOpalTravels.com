@@ -51,20 +51,20 @@ https://templatemo.com/tm-583-festava-live
             </div>
         </header> -->
 
-        <header class="site-header">
+        <!-- <header class="site-header">
             <div class="container">
                 <div class="row">
                     <div class="col-lg-12 col-12">
                         <marquee scrollamount="15">
-                            <p class="d-flex me-4 mb-0">
+                            <p class="d-flex me-4 mb-0"> -->
                                 <!-- <i class="bi-person custom-icon me-2"></i> -->
-                                <strong class="text-dark">Welcome to Ceylon Opal Travels! Discover the breathtaking beauty of Sri Lanka with our unforgettable holiday experiences. Explore golden beaches, beautiful waterfalls, misty mountains, ancient cultural sites, wildlife safaris and scenic hill-country escapes. Book your dream Sri Lankan adventure today and enjoy an exclusive 15% OFF on all tour packages! Let us make your journey memorable with comfortable transportation, friendly service and carefully planned travel experiences. Contact us today and start exploring the Pearl of the Indian Ocean!</strong>
+                                <!-- <strong class="text-dark">Welcome to Ceylon Opal Travels! Discover the breathtaking beauty of Sri Lanka with our unforgettable holiday experiences. Explore golden beaches, beautiful waterfalls, misty mountains, ancient cultural sites, wildlife safaris and scenic hill-country escapes. Book your dream Sri Lankan adventure today and enjoy an exclusive 15% OFF on all tour packages! Let us make your journey memorable with comfortable transportation, friendly service and carefully planned travel experiences. Contact us today and start exploring the Pearl of the Indian Ocean!</strong>
                             </p>
                         </marquee>
                     </div>
                 </div>
             </div>
-        </header>
+        </header> -->
 
 
         <nav class="navbar navbar-expand-lg">
@@ -223,6 +223,44 @@ https://templatemo.com/tm-583-festava-live
 
 
 
+<div class="slider">
+
+  <!-- Blurred background layer -->
+  <div class="slider-bg"></div>
+
+  <!-- Image carousel -->
+  <div class="slide-track">
+
+    <!-- Original images -->
+    <div class="slide"><img src="./images/artists/1.jpeg" alt="Artist 1"></div>
+    <div class="slide"><img src="./images/artists/2.jpeg" alt="Artist 2"></div>
+    <div class="slide"><img src="./images/artists/3.jpeg" alt="Artist 3"></div>
+    <div class="slide"><img src="./images/artists/4.jpeg" alt="Artist 4"></div>
+    <div class="slide"><img src="./images/artists/5.jpeg" alt="Artist 5"></div>
+    <div class="slide"><img src="./images/artists/6.jpeg" alt="Artist 6"></div>
+    <div class="slide"><img src="./images/artists/7.jpeg" alt="Artist 7"></div>
+    <div class="slide"><img src="./images/artists/8.jpeg" alt="Artist 8"></div>
+    <div class="slide"><img src="./images/artists/9.jpeg" alt="Artist 9"></div>
+    <div class="slide"><img src="./images/artists/10.jpeg" alt="Artist 10"></div>
+    <div class="slide"><img src="./images/artists/11.jpeg" alt="Artist 11"></div>
+    <div class="slide"><img src="./images/artists/12.jpeg" alt="Artist 12"></div>
+
+    <!-- Duplicate images -->
+    <div class="slide"><img src="./images/artists/1.jpeg" alt="Artist 1"></div>
+    <div class="slide"><img src="./images/artists/2.jpeg" alt="Artist 2"></div>
+    <div class="slide"><img src="./images/artists/3.jpeg" alt="Artist 3"></div>
+    <div class="slide"><img src="./images/artists/4.jpeg" alt="Artist 4"></div>
+    <div class="slide"><img src="./images/artists/5.jpeg" alt="Artist 5"></div>
+    <div class="slide"><img src="./images/artists/6.jpeg" alt="Artist 6"></div>
+    <div class="slide"><img src="./images/artists/7.jpeg" alt="Artist 7"></div>
+    <div class="slide"><img src="./images/artists/8.jpeg" alt="Artist 8"></div>
+    <div class="slide"><img src="./images/artists/9.jpeg" alt="Artist 9"></div>
+    <div class="slide"><img src="./images/artists/10.jpeg" alt="Artist 10"></div>
+    <div class="slide"><img src="./images/artists/11.jpeg" alt="Artist 11"></div>
+    <div class="slide"><img src="./images/artists/12.jpeg" alt="Artist 12"></div>
+
+  </div>
+</div>
 
 
 
@@ -268,7 +306,440 @@ https://templatemo.com/tm-583-festava-live
 
 
 
-        <section class="artists-section section-padding" id="section_3">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Featured Destinations in Sri Lanka</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ FEATURED DESTINATIONS (modern) ============ */
+  :root {
+    --bg:     #120e0b;
+    --text:   #f6ecda;
+    --muted:  #d3c4ac;
+    --amber:  #ffb454;
+    --amber2: #ff8a3d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Figtree", system-ui, sans-serif; line-height: 1.6; }
+
+  .dst {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--bg);
+  }
+
+  /* ---------- Blurred background that follows the hovered card ---------- */
+  .dst-amb {
+    position: absolute;
+    top: -100px; left: -100px;
+    width: calc(100% + 200px); height: calc(100% + 200px);
+    object-fit: cover;
+    z-index: -2;
+    opacity: 0;
+    filter: blur(60px) saturate(1.4) brightness(.6);
+    transition: opacity 1s ease;
+    pointer-events: none;
+  }
+  .dst:not(:has(.dst-card:is(:hover, :focus-visible))) .dst-amb--1 { opacity: .6; }
+  .dst:has(li:nth-child(1) .dst-card:is(:hover,:focus-visible)) .dst-amb--1,
+  .dst:has(li:nth-child(2) .dst-card:is(:hover,:focus-visible)) .dst-amb--2,
+  .dst:has(li:nth-child(3) .dst-card:is(:hover,:focus-visible)) .dst-amb--3,
+  .dst:has(li:nth-child(4) .dst-card:is(:hover,:focus-visible)) .dst-amb--4,
+  .dst:has(li:nth-child(5) .dst-card:is(:hover,:focus-visible)) .dst-amb--5,
+  .dst:has(li:nth-child(6) .dst-card:is(:hover,:focus-visible)) .dst-amb--6,
+  .dst:has(li:nth-child(7) .dst-card:is(:hover,:focus-visible)) .dst-amb--7,
+  .dst:has(li:nth-child(8) .dst-card:is(:hover,:focus-visible)) .dst-amb--8 { opacity: .85; }
+
+  .dst::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(to bottom, var(--bg) 0%, transparent 16%, transparent 84%, var(--bg) 100%),
+      radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(18,14,11,.8) 100%);
+  }
+
+  .dst-inner { max-width: 1280px; margin: 0 auto; padding: 110px 28px 120px; }
+
+  /* ---------- Header ---------- */
+  .dst-head {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+  .dst .dst-title {
+    margin: 0;
+    color: #f6ecda !important;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: .98;
+    letter-spacing: -.035em;
+  }
+  .dst-side { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding-bottom: 6px; }
+  .dst .dst-intro { margin: 0; color: #d3c4ac !important; font-size: 1.1rem; max-width: 40ch; }
+  .dst-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--amber), var(--amber2));
+    color: #1a1109 !important;
+    font-weight: 600; text-decoration: none;
+    box-shadow: 0 10px 30px -8px rgba(255,138,61,.55);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .dst-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -8px rgba(255,138,61,.7); }
+  .dst-btn svg { width: 18px; height: 18px; }
+
+  /* ---------- 4 x 2 grid, columns 2 and 4 drop down ---------- */
+  .dst-grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .dst-grid li:nth-child(4n+2),
+  .dst-grid li:nth-child(4n+4) { transform: translateY(44px); }
+
+  .dst-card {
+    --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4.3;
+    border-radius: 30px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text);
+    background: linear-gradient(160deg,#5a3b2e,#2a2018);
+    isolation: isolate;
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform .25s ease-out, box-shadow .4s;
+    box-shadow: 0 20px 40px -20px rgba(0,0,0,.8);
+    animation: dst-in .8s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .dst-grid li:nth-child(1) .dst-card { animation-delay: .05s; }
+  .dst-grid li:nth-child(2) .dst-card { animation-delay: .12s; }
+  .dst-grid li:nth-child(3) .dst-card { animation-delay: .19s; }
+  .dst-grid li:nth-child(4) .dst-card { animation-delay: .26s; }
+  .dst-grid li:nth-child(5) .dst-card { animation-delay: .33s; }
+  .dst-grid li:nth-child(6) .dst-card { animation-delay: .40s; }
+  .dst-grid li:nth-child(7) .dst-card { animation-delay: .47s; }
+  .dst-grid li:nth-child(8) .dst-card { animation-delay: .54s; }
+  @keyframes dst-in { from { opacity: 0; translate: 0 30px; } to { opacity: 1; translate: 0 0; } }
+
+  .dst-card:hover, .dst-card:focus-visible {
+    outline: none;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.9), 0 0 0 1.5px rgba(255,180,84,.9);
+  }
+
+  .dst-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; z-index: -3;
+    transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .6s;
+    filter: saturate(.95) brightness(.9);
+  }
+  .dst-card:hover .dst-img, .dst-card:focus-visible .dst-img { transform: scale(1.1); filter: saturate(1.15) brightness(1); }
+
+  /* dark gradient for readable text */
+  .dst-card::before {
+    content: ""; position: absolute; inset: 0; z-index: -2;
+    background: linear-gradient(to top, rgba(14,10,8,.95) 0%, rgba(14,10,8,.55) 38%, rgba(14,10,8,0) 68%);
+  }
+  /* amber spotlight that follows the cursor */
+  .dst-card::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0;
+    background: radial-gradient(260px circle at var(--mx) var(--my), rgba(255,180,84,.3), transparent 70%);
+    mix-blend-mode: screen;
+    transition: opacity .4s;
+    pointer-events: none;
+  }
+  .dst-card:hover::after { opacity: 1; }
+
+  .dst-top { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .dst-tag {
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.14);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.22);
+    color: #fff; font-size: .82rem; font-weight: 500;
+  }
+  .dst-go {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.14);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.22);
+    color: #fff;
+    transition: background .3s, color .3s, transform .3s;
+  }
+  .dst-go svg { width: 18px; height: 18px; transform: rotate(-45deg); transition: transform .3s; }
+  .dst-card:hover .dst-go, .dst-card:focus-visible .dst-go { background: var(--amber); color: #1a1109; }
+  .dst-card:hover .dst-go svg, .dst-card:focus-visible .dst-go svg { transform: rotate(0deg); }
+
+  .dst-info { position: absolute; left: 22px; right: 22px; bottom: 22px; }
+  .dst .dst-card .dst-name {
+    margin: 0;
+    color: #f6ecda !important;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 700; font-size: 1.65rem; line-height: 1.1; letter-spacing: -.02em;
+  }
+  /* description slides open on hover */
+  .dst-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.2,.7,.2,1); }
+  .dst-card:hover .dst-more, .dst-card:focus-visible .dst-more { grid-template-rows: 1fr; }
+  .dst .dst-card .dst-text { margin: 0; overflow: hidden; color: #e3d5bd !important; font-size: .94rem; line-height: 1.5; opacity: 0; transition: opacity .4s .1s, margin .4s; }
+  .dst-card:hover .dst-text, .dst-card:focus-visible .dst-text { opacity: 1; margin-top: 8px; }
+
+  /* touch screens have no hover: always show the text */
+  @media (hover: none) {
+    .dst-more { grid-template-rows: 1fr; }
+    .dst .dst-card .dst-text { opacity: 1; margin-top: 8px; }
+  }
+
+  .dst-credit { margin: 100px 0 0; color: #b9aa93; font-size: .8rem; }
+  .dst-credit a { color: inherit; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    .dst-head { grid-template-columns: 1fr; gap: 24px; }
+    .dst-grid { grid-template-columns: repeat(2, 1fr); }
+    .dst-grid li:nth-child(4n+2), .dst-grid li:nth-child(4n+4) { transform: none; }
+    .dst-grid li:nth-child(even) { transform: translateY(36px); }
+    .dst-credit { margin-top: 80px; }
+  }
+  @media (max-width: 560px) {
+    .dst-inner { padding: 72px 18px 80px; }
+    .dst-grid { grid-template-columns: 1fr; gap: 18px; }
+    .dst-grid li:nth-child(even) { transform: none; }
+    .dst-card { aspect-ratio: 4 / 4.6; }
+    .dst-credit { margin-top: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dst-card { animation: none; transition: none; transform: none !important; }
+    .dst-img, .dst-amb, .dst-more, .dst-text { transition: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============ COPY FROM HERE ============ -->
+<section class="dst" aria-labelledby="dst-title">
+
+  <!-- blurred backgrounds -->
+  <img class="dst-amb dst-amb--1" src="images/sigiriya.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Sigiriya_Fortress%2C_Sri_Lanka.jpg/960px-Sigiriya_Fortress%2C_Sri_Lanka.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Sigiriya_Fortress%2C_Sri_Lanka.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/5/5d/Sigiriya_Fortress%2C_Sri_Lanka.jpg" alt="" aria-hidden="true">
+  <img class="dst-amb dst-amb--2" src="images/kandy.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Sri_Lanka_-_029_-_Kandy_Temple_of_the_Tooth.jpg/960px-Sri_Lanka_-_029_-_Kandy_Temple_of_the_Tooth.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Lanka_-_029_-_Kandy_Temple_of_the_Tooth.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/5/56/Sri_Lanka_-_029_-_Kandy_Temple_of_the_Tooth.jpg" alt="" aria-hidden="true" loading="lazy">
+  <img class="dst-amb dst-amb--3" src="images/ella.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Nine_Arches_Bridge_in_Ella.jpg/960px-Nine_Arches_Bridge_in_Ella.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Nine_Arches_Bridge_in_Ella.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/0/0e/Nine_Arches_Bridge_in_Ella.jpg" alt="" aria-hidden="true" loading="lazy">
+  <img class="dst-amb dst-amb--4" src="images/nuwara-eliya.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Sri_Lanka%2C_Tea_plantations_near_Nuwara_Eliya%2C_Tea_estate.jpg/960px-Sri_Lanka%2C_Tea_plantations_near_Nuwara_Eliya%2C_Tea_estate.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Lanka%2C_Tea_plantations_near_Nuwara_Eliya%2C_Tea_estate.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/2/22/Sri_Lanka%2C_Tea_plantations_near_Nuwara_Eliya%2C_Tea_estate.jpg" alt="" aria-hidden="true" loading="lazy">
+  <img class="dst-amb dst-amb--5" src="images/galle.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Evening_galle_fort.jpg/960px-Evening_galle_fort.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Evening_galle_fort.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/0/0e/Evening_galle_fort.jpg" alt="" aria-hidden="true" loading="lazy">
+  <img class="dst-amb dst-amb--6" src="images/mirissa.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Mirissa_beach_aerial_%2829448581263%29.jpg/960px-Mirissa_beach_aerial_%2829448581263%29.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Mirissa_beach_aerial_%2829448581263%29.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/2/27/Mirissa_beach_aerial_%2829448581263%29.jpg" alt="" aria-hidden="true" loading="lazy">
+  <img class="dst-amb dst-amb--7" src="images/yala.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Leopard_in_Yala_National_Park.jpg/960px-Leopard_in_Yala_National_Park.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Leopard_in_Yala_National_Park.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/6/60/Leopard_in_Yala_National_Park.jpg" alt="" aria-hidden="true" loading="lazy">
+  <img class="dst-amb dst-amb--8" src="images/trincomalee.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Trinco_Harbour_Beach.jpg/960px-Trinco_Harbour_Beach.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Trinco_Harbour_Beach.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/9/96/Trinco_Harbour_Beach.jpg" alt="" aria-hidden="true" loading="lazy">
+
+  <div class="dst-inner">
+    <div class="dst-head">
+      <h2 class="dst-title" id="dst-title">Find your Sri Lanka</h2>
+      <div class="dst-side">
+        <p class="dst-intro">Ancient rock fortresses, misty tea hills, golden beaches and wild safaris. Eight places to start planning.</p>
+        <a class="dst-btn" href="destinations.html">See all destinations
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <ul class="dst-grid">
+
+      <li>
+        <a class="dst-card" href="sigiriya.html">
+          <img class="dst-img" src="images/sigiriya.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Sigiriya_Fortress%2C_Sri_Lanka.jpg/960px-Sigiriya_Fortress%2C_Sri_Lanka.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Sigiriya_Fortress%2C_Sri_Lanka.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/5/5d/Sigiriya_Fortress%2C_Sri_Lanka.jpg" alt="Sigiriya rock fortress rising above the jungle" loading="lazy">
+          <div class="dst-top"><span class="dst-tag">Cultural Triangle</span><span class="dst-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="dst-info">
+            <h3 class="dst-name">Sigiriya</h3>
+            <div class="dst-more"><p class="dst-text">Climb the 5th-century rock fortress for sunrise over the jungle.</p></div>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="dst-card" href="kandy.html">
+          <img class="dst-img" src="images/kandy.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Sri_Lanka_-_029_-_Kandy_Temple_of_the_Tooth.jpg/960px-Sri_Lanka_-_029_-_Kandy_Temple_of_the_Tooth.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Lanka_-_029_-_Kandy_Temple_of_the_Tooth.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/5/56/Sri_Lanka_-_029_-_Kandy_Temple_of_the_Tooth.jpg" alt="Temple of the Tooth in Kandy" loading="lazy">
+          <div class="dst-top"><span class="dst-tag">Hill Country</span><span class="dst-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="dst-info">
+            <h3 class="dst-name">Kandy</h3>
+            <div class="dst-more"><p class="dst-text">Visit the Temple of the Tooth and walk around the lake at dusk.</p></div>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="dst-card" href="ella.html">
+          <img class="dst-img" src="images/ella.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Nine_Arches_Bridge_in_Ella.jpg/960px-Nine_Arches_Bridge_in_Ella.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Nine_Arches_Bridge_in_Ella.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/0/0e/Nine_Arches_Bridge_in_Ella.jpg" alt="Nine Arches Bridge in Ella surrounded by green hills" loading="lazy">
+          <div class="dst-top"><span class="dst-tag">Uva Province</span><span class="dst-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="dst-info">
+            <h3 class="dst-name">Ella</h3>
+            <div class="dst-more"><p class="dst-text">Hike Little Adam's Peak and cross the Nine Arches Bridge.</p></div>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="dst-card" href="nuwara-eliya.html">
+          <img class="dst-img" src="images/nuwara-eliya.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Sri_Lanka%2C_Tea_plantations_near_Nuwara_Eliya%2C_Tea_estate.jpg/960px-Sri_Lanka%2C_Tea_plantations_near_Nuwara_Eliya%2C_Tea_estate.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Lanka%2C_Tea_plantations_near_Nuwara_Eliya%2C_Tea_estate.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/2/22/Sri_Lanka%2C_Tea_plantations_near_Nuwara_Eliya%2C_Tea_estate.jpg" alt="Tea plantations near Nuwara Eliya" loading="lazy">
+          <div class="dst-top"><span class="dst-tag">Tea Country</span><span class="dst-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="dst-info">
+            <h3 class="dst-name">Nuwara Eliya</h3>
+            <div class="dst-more"><p class="dst-text">Cool air, tea estates and a cup of Ceylon tea at the source.</p></div>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="dst-card" href="galle.html">
+          <img class="dst-img" src="images/galle.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Evening_galle_fort.jpg/960px-Evening_galle_fort.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Evening_galle_fort.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/0/0e/Evening_galle_fort.jpg" alt="Galle Fort at evening" loading="lazy">
+          <div class="dst-top"><span class="dst-tag">South Coast</span><span class="dst-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="dst-info">
+            <h3 class="dst-name">Galle Fort</h3>
+            <div class="dst-more"><p class="dst-text">Stroll the old Dutch ramparts, cafés and lanes at sunset.</p></div>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="dst-card" href="mirissa.html">
+          <img class="dst-img" src="images/mirissa.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Mirissa_beach_aerial_%2829448581263%29.jpg/960px-Mirissa_beach_aerial_%2829448581263%29.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Mirissa_beach_aerial_%2829448581263%29.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/2/27/Mirissa_beach_aerial_%2829448581263%29.jpg" alt="Aerial view of Mirissa beach" loading="lazy">
+          <div class="dst-top"><span class="dst-tag">South Coast</span><span class="dst-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="dst-info">
+            <h3 class="dst-name">Mirissa</h3>
+            <div class="dst-more"><p class="dst-text">Relax on the beach and go whale watching in season.</p></div>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="dst-card" href="yala.html">
+          <img class="dst-img" src="images/yala.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Leopard_in_Yala_National_Park.jpg/960px-Leopard_in_Yala_National_Park.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Leopard_in_Yala_National_Park.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/6/60/Leopard_in_Yala_National_Park.jpg" alt="Leopard in Yala National Park" loading="lazy">
+          <div class="dst-top"><span class="dst-tag">Wildlife</span><span class="dst-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="dst-info">
+            <h3 class="dst-name">Yala National Park</h3>
+            <div class="dst-more"><p class="dst-text">Safari for leopards, elephants and crocodiles at first light.</p></div>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="dst-card" href="trincomalee.html">
+          <img class="dst-img" src="images/trincomalee.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Trinco_Harbour_Beach.jpg/960px-Trinco_Harbour_Beach.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Trinco_Harbour_Beach.jpg?width=960 https://upload.wikimedia.org/wikipedia/commons/9/96/Trinco_Harbour_Beach.jpg" alt="Beach by Trincomalee harbour" loading="lazy">
+          <div class="dst-top"><span class="dst-tag">East Coast</span><span class="dst-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+          <div class="dst-info">
+            <h3 class="dst-name">Trincomalee</h3>
+            <div class="dst-more"><p class="dst-text">Calm blue bays, snorkelling and quiet beaches in the east.</p></div>
+          </div>
+        </a>
+      </li>
+
+    </ul>
+
+  </div>
+</section>
+
+<script>
+  /* if a photo fails to load, hide it so the card keeps its gradient */
+  document.querySelectorAll('.dst-img, .dst-amb').forEach(function (i) {
+    i.addEventListener('error', function () {
+      var fb = (i.getAttribute('data-fb') || '').split(' ').filter(Boolean);
+      if (fb.length) { i.setAttribute('data-fb', fb.slice(1).join(' ')); i.src = fb[0]; }
+      else { i.style.display = 'none'; }
+    });
+  });
+
+  /* 3D tilt + cursor spotlight (skipped for reduced motion and touch) */
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(hover: none)').matches) return;
+    document.querySelectorAll('.dst-card').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty('--mx', x * 100 + '%');
+        c.style.setProperty('--my', y * 100 + '%');
+        c.style.setProperty('--rx', ((.5 - y) * 7) + 'deg');
+        c.style.setProperty('--ry', ((x - .5) * 9) + 'deg');
+      });
+      c.addEventListener('pointerleave', function () {
+        c.style.setProperty('--rx', '0deg');
+        c.style.setProperty('--ry', '0deg');
+      });
+    });
+  })();
+</script>
+<!-- ============ COPY UNTIL HERE ============ -->
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <!-- <section class="artists-section section-padding" id="section_3">
             <div class="container">
                 <div class="row justify-content-center">
 
@@ -482,6 +953,7 @@ https://templatemo.com/tm-583-festava-live
 
 
 
+ -->
 
 
 
@@ -560,8 +1032,7 @@ https://templatemo.com/tm-583-festava-live
 
 
 
-
-        
+<!--         
 
 
         <section class="schedule-section section-padding" id="section_4">
@@ -664,6 +1135,7 @@ https://templatemo.com/tm-583-festava-live
 
 
 
+ -->
 
 
 
@@ -678,226 +1150,6 @@ https://templatemo.com/tm-583-festava-live
 
 
 
-
-
-
-
-
-
-
-
-        <section class="pricing-section section-padding section-bg" id="section_5">
-            <div class="container">
-                <div class="row">
-
-                    <div class="col-lg-8 col-12 mx-auto">
-                        <h1 class="text-center mb-4">Unforgettable</h1>
-                        <h2 class="text-center mb-4">Tours, You'll Love</h2>
-                    </div>
-
-                    <div class="col-lg-6 col-12">
-                        <div class="pricing-thumb">
-                            <div class="d-flex">
-                                <div>
-                                    <h3><small>Sri Lanka Highlights</small> Rs.12,000</h3>
-
-                                    <p>Discover Sri Lanka's best attractions!</p>
-                                </div>
-
-                                <p class="pricing-tag ms-auto">Save up to <span>26%</span></h2>
-                            </div>
-
-                            <ul class="pricing-list mt-3">
-                                <li class="pricing-list-item">Ancient Sigiriya Rock Fortress</li>
-
-                                <li class="pricing-list-item">Dambulla Cave Temple</li>
-
-                                <li class="pricing-list-item">Kandy Cultural Heritage</li>
-
-                                <li class="pricing-list-item">Wildlife Safari Experience</li>
-                            </ul>
-
-                            <a class="link-fx-1 color-contrast-higher mt-4" href="ticket.html">
-                                <span>Request a Quote</span>
-                                <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-                                    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="16" cy="16" r="15.5"></circle>
-                                        <line x1="10" y1="18" x2="16" y2="12"></line>
-                                        <line x1="16" y1="12" x2="22" y2="18"></line>
-                                    </g>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-6 col-12">
-                        <div class="pricing-thumb">
-                            <div class="d-flex">
-                                <div>
-                                    <h3><small>Sri Lanka Highlights</small> Rs.22,000</h3>
-
-                                    <p>Discover Sri Lanka's best attractions!</p>
-                                </div>
-
-                                <p class="pricing-tag ms-auto">Save up to <span>19%</span></h2>
-                            </div>
-
-                            <ul class="pricing-list mt-3">
-                                <li class="pricing-list-item">Ancient Sigiriya Rock Fortress</li>
-
-                                <li class="pricing-list-item">Dambulla Cave Temple</li>
-
-                                <li class="pricing-list-item">Kandy Cultural Heritage</li>
-
-                                <li class="pricing-list-item">Wildlife Safari Experience</li>
-                            </ul>
-
-                            <a class="link-fx-1 color-contrast-higher mt-4" href="ticket.html">
-                                <span>Request a Quote</span>
-                                <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-                                    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="16" cy="16" r="15.5"></circle>
-                                        <line x1="10" y1="18" x2="16" y2="12"></line>
-                                        <line x1="16" y1="12" x2="22" y2="18"></line>
-                                    </g>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-
-
-
-
-                    
-
-
-
-
-                    
-
-                    <!-- <div class="col-lg-6 col-12 mt-4 mt-lg-0">
-                        <div class="pricing-thumb">
-                            <div class="d-flex">
-                                <div>
-                                    <h3><small>Standard</small> $240</h3>
-
-                                    <p>What makes a premium festava?</p>
-                                </div>
-                            </div>
-
-                            <ul class="pricing-list mt-3">
-                                <li class="pricing-list-item">platform for potential customers</li>
-
-                                <li class="pricing-list-item">digital experience</li>
-
-                                <li class="pricing-list-item">high-quality sound</li>
-
-                                <li class="pricing-list-item">premium content</li>
-
-                                <li class="pricing-list-item">live chat support</li>
-                            </ul>
-
-                            <a class="link-fx-1 color-contrast-higher mt-4" href="ticket.html">
-                                <span>Buy Ticket</span>
-                                <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-                                    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="16" cy="16" r="15.5"></circle>
-                                        <line x1="10" y1="18" x2="16" y2="12"></line>
-                                        <line x1="16" y1="12" x2="22" y2="18"></line>
-                                    </g>
-                                </svg>
-                            </a>
-                        </div>
-                    </div> -->
-                    
-
-                </div>
-
-
-
-
-
-
-
-
-
-
-                <div class="row">
-
-                    <div class="col-lg-8 col-12 mx-auto">
-                        <h2 class="text-center mb-4"></h2>
-                    </div>
-
-
-                    <div class="col-lg-6 col-12">
-                        <div class="pricing-thumb">
-                            <div class="d-flex">
-                                <div>
-                                    <h3><small>Sri Lanka Highlights</small> Rs.35,000</h3>
-
-                                    <p>Discover Sri Lanka's best attractions!</p>
-                                </div>
-
-                                <p class="pricing-tag ms-auto">Save up to <span>23%</span></h2>
-                            </div>
-
-                            <ul class="pricing-list mt-3">
-                                <li class="pricing-list-item">Ancient Sigiriya Rock Fortress</li>
-
-                                <li class="pricing-list-item">Dambulla Cave Temple</li>
-
-                                <li class="pricing-list-item">Kandy Cultural Heritage</li>
-
-                                <li class="pricing-list-item">Wildlife Safari Experience</li>
-                            </ul>
-
-                            <a class="link-fx-1 color-contrast-higher mt-4" href="ticket.html">
-                                <span>Request a Quote</span>
-                                <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-                                    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="16" cy="16" r="15.5"></circle>
-                                        <line x1="10" y1="18" x2="16" y2="12"></line>
-                                        <line x1="16" y1="12" x2="22" y2="18"></line>
-                                    </g>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-6 col-12">
-                        <div class="pricing-thumb">
-                            <div class="d-flex">
-                                <div>
-                                    <h3><small>Sri Lanka Highlights</small> Rs.42,000</h3>
-
-                                    <p>Discover Sri Lanka's best attractions!</p>
-                                </div>
-
-                                <p class="pricing-tag ms-auto">Save up to <span>38%</span></h2>
-                            </div>
-
-                            <ul class="pricing-list mt-3">
-                                <li class="pricing-list-item">Ancient Sigiriya Rock Fortress</li>
-
-                                <li class="pricing-list-item">Dambulla Cave Temple</li>
-
-                                <li class="pricing-list-item">Kandy Cultural Heritage</li>
-
-                                <li class="pricing-list-item">Wildlife Safari Experience</li>
-                            </ul>
-
-                            <a class="link-fx-1 color-contrast-higher mt-4" href="ticket.html">
-                                <span>Request a Quote</span>
-                                <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-                                    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="16" cy="16" r="15.5"></circle>
-                                        <line x1="10" y1="18" x2="16" y2="12"></line>
-                                        <line x1="16" y1="12" x2="22" y2="18"></line>
-                                    </g>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
 
 
 
@@ -955,6 +1207,363 @@ https://templatemo.com/tm-583-festava-live
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+        
+
+
+<!-- 
+
+
+        <section class="artists-section section-padding" id="section_3">
+            <div class="container">
+                <div class="row justify-content-center">
+
+                    <div class="col-12 text-center">
+                        <h2 class="mb-4">Featured Destinations</h1>
+                    </div>
+
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap">
+                                <img src="images/artists/joecalih-UmTZqmMvQcw-unsplash.jpg"
+                                    class="artists-image img-fluid">
+                            </div>
+
+                            <div class="artists-hover">
+                                <p>
+                                    <strong>Name:</strong>
+                                    Madona
+                                </p>
+
+                                <p>
+                                    <strong>Birthdate:</strong>
+                                    August 16, 1958
+                                </p>
+
+                                <p>
+                                    <strong>Music:</strong>
+                                    Pop, R&amp;B
+                                </p>
+
+                                <hr>
+
+                                <p class="mb-0">
+                                    <strong>Youtube Channel:</strong>
+                                    <a href="#">Madona Official</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap">
+                                <img src="images/artists/abstral-official-bdlMO9z5yco-unsplash.jpg"
+                                    class="artists-image img-fluid">
+                            </div>
+
+                            <div class="artists-hover">
+                                <p>
+                                    <strong>Name:</strong>
+                                    Rihana
+                                </p>
+
+                                <p>
+                                    <strong>Birthdate:</strong>
+                                    Feb 20, 1988
+                                </p>
+
+                                <p>
+                                    <strong>Music:</strong>
+                                    Country
+                                </p>
+
+                                <hr>
+
+                                <p class="mb-0">
+                                    <strong>Youtube Channel:</strong>
+                                    <a href="#">Rihana Official</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="artists-thumb">
+                            <img src="images/artists/soundtrap-rAT6FJ6wltE-unsplash.jpg"
+                                class="artists-image img-fluid">
+
+                            <div class="artists-hover">
+                                <p>
+                                    <strong>Name:</strong>
+                                    Bruno Bros
+                                </p>
+
+                                <p>
+                                    <strong>Birthdate:</strong>
+                                    October 8, 1985
+                                </p>
+
+                                <p>
+                                    <strong>Music:</strong>
+                                    Pop
+                                </p>
+
+                                <hr>
+
+                                <p class="mb-0">
+                                    <strong>Youtube Channel:</strong>
+                                    <a href="#">Bruno Official</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap">
+                                <img src="images/artists/joecalih-UmTZqmMvQcw-unsplash.jpg"
+                                    class="artists-image img-fluid">
+                            </div>
+
+                            <div class="artists-hover">
+                                <p>
+                                    <strong>Name:</strong>
+                                    Madona
+                                </p>
+
+                                <p>
+                                    <strong>Birthdate:</strong>
+                                    August 16, 1958
+                                </p>
+
+                                <p>
+                                    <strong>Music:</strong>
+                                    Pop, R&amp;B
+                                </p>
+
+                                <hr>
+
+                                <p class="mb-0">
+                                    <strong>Youtube Channel:</strong>
+                                    <a href="#">Madona Official</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5 col-12">
+                        <div class="artists-thumb">
+                            <div class="artists-image-wrap">
+                                <img src="images/artists/abstral-official-bdlMO9z5yco-unsplash.jpg"
+                                    class="artists-image img-fluid">
+                            </div>
+
+                            <div class="artists-hover">
+                                <p>
+                                    <strong>Name:</strong>
+                                    Rihana
+                                </p>
+
+                                <p>
+                                    <strong>Birthdate:</strong>
+                                    Feb 20, 1988
+                                </p>
+
+                                <p>
+                                    <strong>Music:</strong>
+                                    Country
+                                </p>
+
+                                <hr>
+
+                                <p class="mb-0">
+                                    <strong>Youtube Channel:</strong>
+                                    <a href="#">Rihana Official</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="artists-thumb">
+                            <img src="images/artists/soundtrap-rAT6FJ6wltE-unsplash.jpg"
+                                class="artists-image img-fluid">
+
+                            <div class="artists-hover">
+                                <p>
+                                    <strong>Name:</strong>
+                                    Bruno Bros
+                                </p>
+
+                                <p>
+                                    <strong>Birthdate:</strong>
+                                    October 8, 1985
+                                </p>
+
+                                <p>
+                                    <strong>Music:</strong>
+                                    Pop
+                                </p>
+
+                                <hr>
+
+                                <p class="mb-0">
+                                    <strong>Youtube Channel:</strong>
+                                    <a href="#">Bruno Official</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+ -->
+
+
+
+
+
+
+
+
+
+
+
+<style>
+
+/* Main slider */
+.slider {
+    width: 100%;
+    height: 550px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+}
+
+/* Blurred background */
+.slider-bg {
+    position: absolute;
+    inset: -25px;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.35)
+        ),
+        url("./images/artists/1.jpeg") center / cover no-repeat;
+
+    filter: blur(20px);
+    transform: scale(1.05);
+    z-index: -1;
+}
+
+/* Sliding track */
+.slide-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: scroll 60s linear infinite;
+    position: relative;
+    z-index: 1;
+}
+
+/* Individual slides */
+.slide {
+    width: 350px;
+    height: 500px;
+    flex: 0 0 350px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Clear images */
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+/* Hover effect */
+.slide img:hover {
+    transform: scale(0.95);
+}
+
+/* Infinite scrolling */
+@keyframes scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Pause on hover */
+.slider:hover .slide-track {
+    animation-play-state: paused;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+
+    .slider {
+        height: 400px;
+    }
+
+    .slide {
+        width: 260px;
+        height: 360px;
+        flex: 0 0 260px;
+    }
+
+}
+
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         
 
 
@@ -973,6 +1582,28 @@ https://templatemo.com/tm-583-festava-live
 
 
 
+
+
+
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 
 
 
 
@@ -1041,7 +1672,6 @@ https://templatemo.com/tm-583-festava-live
                                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29974.469402870927!2d120.94861466021855!3d14.106066818082482!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd777b1ab54c8f%3A0x6ecc514451ce2be8!2sTagaytay%2C%20Cavite%2C%20Philippines!5e1!3m2!1sen!2smy!4v1670344209509!5m2!1sen!2smy"
                                     width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
                                     referrerpolicy="no-referrer-when-downgrade"></iframe>
-                                <!-- You can easily copy the embed code from Google Maps -> Share -> Embed a map // -->
                             </div>
                         </div>
                     </div>
@@ -1052,7 +1682,7 @@ https://templatemo.com/tm-583-festava-live
         </section>
 
 
-
+ -->
 
 
         <section style="
@@ -1343,6 +1973,43 @@ T e m p l a t e M o
     </a>
 
 </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

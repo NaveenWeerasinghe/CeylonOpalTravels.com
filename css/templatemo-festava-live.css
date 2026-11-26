@@ -50,7 +50,7 @@ body {
 
 
 .site-logo {
-    height: 50px;
+    height: 100px;
     width: auto;
     object-fit: contain;
 }
@@ -966,7 +966,7 @@ strong {
   }
 
   .navbar-expand-lg .navbar-nav {
-    padding-bottom: 30px;
+    padding-bottom: 10px;
   }
 
   .navbar-expand-lg .navbar-nav .nav-link {
