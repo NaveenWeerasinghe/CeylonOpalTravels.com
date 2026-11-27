@@ -911,19 +911,24 @@ https://templatemo.com/tm-583-festava-live
 
 
 
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Traveller Reviews (dark)</title>
+<title>Traveller Reviews</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 
 <style>
-  /* ============ REVIEWS SLIDER (dark blur) ============ */
+  /* ============ REVIEWS SLIDER (photo background + mouse effect) ============ */
   * { box-sizing: border-box; }
   body { margin: 0; background: #120e0b; color: #f6ecda; font-family: "Figtree", system-ui, sans-serif; line-height: 1.6; }
 
@@ -937,26 +942,40 @@ https://templatemo.com/tm-583-festava-live
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
       url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .65  0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-      linear-gradient(to bottom, #120e0b 0%, transparent 16%, transparent 84%, #120e0b 100%),
-      radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(18,14,11,.7) 100%);
+      linear-gradient(to bottom, #120e0b 0%, transparent 9%, transparent 91%, #120e0b 100%),
+      radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(18,14,11,.4) 100%);
   }
 
-  /* blurred glow that follows the review in the centre (two layers cross-fade) */
-  .rvw-glow {
-    position: absolute; inset: -80px; z-index: -2; pointer-events: none;
-    background-size: cover; background-position: center;
-    filter: blur(55px) saturate(1.45) brightness(.62);
-    opacity: 0; transition: opacity 1.1s ease;
-    translate: 0 calc(var(--rvw-sy, 0) * -.06px);
+  /* photo background: soft blur, parallax with the mouse (--rvw-mx / --rvw-my go from -1 to 1) */
+  .rvw-bg {
+    position: absolute; inset: -70px; z-index: -3; pointer-events: none;
+    background: url("images/edward-unsplash-blur.jpg") center / cover no-repeat, #1a120d;
+    filter: blur(3px) saturate(1.1) brightness(.95);
+    transform: translate3d(calc(var(--rvw-mx, 0) * -28px), calc(var(--rvw-my, 0) * -18px + var(--rvw-sy, 0) * -.06px), 0) scale(1.06);
+    will-change: transform;
   }
-  .rvw-glow.is-on { opacity: .9; }
+  /* cozy warm tint over the photo */
+  .rvw-tint {
+    position: absolute; inset: 0; z-index: -2; pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 15% 10%, rgba(255,160,70,.12), transparent 70%),
+      radial-gradient(55% 45% at 90% 90%, rgba(224,104,62,.10), transparent 70%),
+      linear-gradient(180deg, rgba(26,16,10,.12), rgba(18,12,8,.34));
+  }
+  /* amber light that follows the cursor */
+  .rvw-spot {
+    position: absolute; inset: 0; z-index: -2; pointer-events: none; opacity: 0;
+    background: radial-gradient(460px circle at var(--rvw-px, 50%) var(--rvw-py, 50%), rgba(255,180,84,.30), transparent 70%);
+    mix-blend-mode: screen; transition: opacity .6s ease;
+  }
+  .rvw-wrap:hover .rvw-spot { opacity: 1; }
 
   /* drifting colour blobs */
-  .rvw-blobs { position: absolute; inset: -120px 0; z-index: -1; pointer-events: none; translate: 0 calc(var(--rvw-sy, 0) * -.12px); }
-  .rvw-blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .22; animation: rvw-drift 26s ease-in-out infinite alternate; }
+  .rvw-blobs { position: absolute; inset: -120px 0; z-index: -1; pointer-events: none; translate: calc(var(--rvw-mx, 0) * 22px) calc(var(--rvw-my, 0) * 14px + var(--rvw-sy, 0) * -.12px); }
+  .rvw-blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .1; animation: rvw-drift 26s ease-in-out infinite alternate; }
   .rvw-blob--a { width: 460px; height: 460px; left: -120px; top: 12%; background: #ff8a3d; }
   .rvw-blob--b { width: 420px; height: 420px; right: -90px; top: 38%; background: #ffb454; animation-duration: 32s; animation-delay: -9s; }
-  .rvw-blob--c { width: 480px; height: 480px; left: 38%; bottom: -60px; background: #c0502a; opacity: .2; animation-duration: 30s; animation-delay: -15s; }
+  .rvw-blob--c { width: 480px; height: 480px; left: 38%; bottom: -60px; background: #c0502a; opacity: .1; animation-duration: 30s; animation-delay: -15s; }
   @keyframes rvw-drift {
     0%   { transform: translate(0,0) scale(1); }
     50%  { transform: translate(50px,-30px) scale(1.12); }
@@ -974,8 +993,9 @@ https://templatemo.com/tm-583-festava-live
     margin: 0; color: #f6ecda;
     font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800;
     font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1; letter-spacing: -.035em;
+    text-shadow: 0 2px 24px rgba(10,6,3,.55);
   }
-  .rvw-sub { margin: 16px auto 0; color: #d3c4ac; font-size: 1.05rem; max-width: 44ch; }
+  .rvw-sub { margin: 16px auto 0; color: #f0e3cc; text-shadow: 0 1px 14px rgba(10,6,3,.7); font-size: 1.05rem; max-width: 44ch; }
 
   /* reveal on scroll */
   .rvw-wrap.rvw-js .rvw-head,
@@ -1008,7 +1028,7 @@ https://templatemo.com/tm-583-festava-live
   .rvw-card img { display: block; height: 100%; width: auto; max-width: none; user-select: none; -webkit-user-drag: none; }
 
   /* little hint + progress glow under the slider */
-  .rvw-hint { margin: 6px 0 0; text-align: center; color: #b9aa93; font-size: .85rem; }
+  .rvw-hint { margin: 6px 0 0; text-align: center; color: #f0e3cc; text-shadow: 0 1px 10px rgba(10,6,3,.7); font-size: .85rem; }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 700px) {
@@ -1021,7 +1041,9 @@ https://templatemo.com/tm-583-festava-live
   /* reduced motion: no auto-run, swipe or scroll by hand instead */
   @media (prefers-reduced-motion: reduce) {
     .rvw-blob { animation: none; }
-    .rvw-blobs, .rvw-glow { translate: none; }
+    .rvw-blobs { translate: none; }
+    .rvw-bg { transform: scale(1.06); }
+    .rvw-spot { display: none; }
     .rvw-viewport { overflow-x: auto; }
     .rvw-track { transform: none !important; }
     .rvw-card { transform: none !important; opacity: 1 !important; }
@@ -1035,8 +1057,9 @@ https://templatemo.com/tm-583-festava-live
 <section class="rvw-wrap" aria-labelledby="rvw-title">
 
   <!-- background layers -->
-  <div class="rvw-glow" data-rvw-glow></div>
-  <div class="rvw-glow" data-rvw-glow></div>
+  <div class="rvw-bg" aria-hidden="true"></div>
+  <div class="rvw-tint" aria-hidden="true"></div>
+  <div class="rvw-spot" aria-hidden="true"></div>
   <div class="rvw-blobs" aria-hidden="true">
     <span class="rvw-blob rvw-blob--a"></span>
     <span class="rvw-blob rvw-blob--b"></span>
@@ -1095,7 +1118,6 @@ https://templatemo.com/tm-583-festava-live
     var track = wrap.querySelector('[data-rvw-track]');
     var cards = Array.prototype.slice.call(track.children);
     var half = cards.length / 2;
-    var glows = wrap.querySelectorAll('[data-rvw-glow]');
     var reveals = wrap.querySelectorAll('[data-rvw-reveal]');
 
     /* ----- reveal on scroll ----- */
@@ -1128,7 +1150,8 @@ https://templatemo.com/tm-583-festava-live
     var x = 0, speed = 0, hovering = false, visible = true;
     var BASE = 0.05;                            /* px per ms (about 50px per second) */
     var boost = 0, lastY = scrollY, last = performance.now();
-    var activeIdx = -1, glowIdx = 0;
+    var activeIdx = -1;
+    var tx = 0, ty = 0, mx = 0, my = 0;           /* mouse target and smoothed position */
 
     viewport.addEventListener('pointerenter', function () { hovering = true; });
     viewport.addEventListener('pointerleave', function () { hovering = false; });
@@ -1142,16 +1165,22 @@ https://templatemo.com/tm-583-festava-live
       wrap.style.setProperty('--rvw-sy', (-wrap.getBoundingClientRect().top).toFixed(1));
     }, { passive: true });
 
-    function setGlow(src) {
-      glowIdx = 1 - glowIdx;
-      glows[glowIdx].style.backgroundImage = 'url("' + src + '")';
-      glows[glowIdx].classList.add('is-on');
-      glows[1 - glowIdx].classList.remove('is-on');
-    }
+    /* mouse effect: background drifts opposite to the cursor, amber light follows it */
+    wrap.addEventListener('pointermove', function (e) {
+      var r = wrap.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - .5) * 2;
+      ty = ((e.clientY - r.top) / r.height - .5) * 2;
+      wrap.style.setProperty('--rvw-px', (e.clientX - r.left).toFixed(0) + 'px');
+      wrap.style.setProperty('--rvw-py', (e.clientY - r.top).toFixed(0) + 'px');
+    });
+    wrap.addEventListener('pointerleave', function () { tx = 0; ty = 0; });
 
     function frame(now) {
       var dt = Math.min(now - last, 50); last = now;
       if (visible) {
+        mx += (tx - mx) * .06; my += (ty - my) * .06;                /* smooth follow */
+        wrap.style.setProperty('--rvw-mx', mx.toFixed(3));
+        wrap.style.setProperty('--rvw-my', my.toFixed(3));
         boost *= Math.pow(.94, dt / 16);                           /* boost fades out */
         var target = hovering ? 0 : BASE + boost;
         speed += (target - speed) * Math.min(1, dt * 0.006);        /* smooth start / stop */
@@ -1173,8 +1202,6 @@ https://templatemo.com/tm-583-festava-live
         if (bi !== activeIdx) {
           if (activeIdx > -1) cards[activeIdx].classList.remove('is-active');
           activeIdx = bi; cards[bi].classList.add('is-active');
-          var img = cards[bi].querySelector('img');
-          if (img && img.currentSrc) setGlow(img.currentSrc);
         }
       }
       requestAnimationFrame(frame);
@@ -1186,11 +1213,6 @@ https://templatemo.com/tm-583-festava-live
 
 </body>
 </html>
-
-
-
-
-
 
 
 
@@ -1681,6 +1703,360 @@ https://templatemo.com/tm-583-festava-live
 
 
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Ceylon Opal Travels</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ ABOUT US (dark, cozy) ============ */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #120e0b; color: #f6ecda; font-family: "Figtree", system-ui, sans-serif; line-height: 1.6; }
+
+  .abt {
+    position: relative; isolation: isolate; overflow: clip;
+    background:
+      radial-gradient(55% 45% at 8% 6%,  rgba(255,160,70,.24), transparent 70%),
+      radial-gradient(45% 40% at 94% 22%, rgba(224,104,62,.18), transparent 70%),
+      radial-gradient(60% 45% at 50% 102%, rgba(255,190,100,.16), transparent 70%),
+      linear-gradient(180deg, #1c130d 0%, #140f0b 100%);
+  }
+  /* grain + soft edge fade into the page */
+  .abt::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .65  0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      linear-gradient(to bottom, #120e0b 0%, transparent 12%, transparent 88%, #120e0b 100%);
+  }
+
+  /* lantern lights */
+  .abt-lights {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    --d: rgba(255,200,120,.55), rgba(255,190,110,.16) 7px, transparent 16px;
+    background:
+      radial-gradient(circle at  7% 22%, var(--d)), radial-gradient(circle at 19% 70%, var(--d)),
+      radial-gradient(circle at 46% 10%, var(--d)), radial-gradient(circle at 58% 88%, var(--d)),
+      radial-gradient(circle at 81% 12%, var(--d)), radial-gradient(circle at 93% 64%, var(--d));
+    animation: abt-twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes abt-twinkle { from { opacity: .4; } to { opacity: 1; } }
+
+  /* travel-map layer */
+  .abt-travel { position: absolute; inset: 0; z-index: -1; pointer-events: none; translate: 0 calc(var(--abt-sy, 0) * .08px); }
+  .abt-travel svg { width: 100%; height: 100%; display: block; }
+  .abt-route { animation: abt-route 40s linear infinite; }
+  @keyframes abt-route { to { stroke-dashoffset: -400; } }
+
+  .abt-inner { max-width: 1200px; margin: 0 auto; padding: 120px 28px 130px; }
+
+  /* ---------- Intro: text + collage ---------- */
+  .abt-intro { display: grid; grid-template-columns: 1.05fr 1fr; gap: 70px; align-items: center; }
+
+  .abt-eyebrow {
+    display: inline-block; padding: 6px 16px; border-radius: 999px; margin-bottom: 22px;
+    background: rgba(255,180,84,.12); border: 1px solid rgba(255,180,84,.3);
+    color: #ffb454; font-size: .85rem; font-weight: 600; letter-spacing: .04em;
+  }
+  .abt-title {
+    margin: 0 0 24px; color: #f6ecda;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800;
+    font-size: clamp(2.4rem, 5.2vw, 4.4rem); line-height: 1; letter-spacing: -.035em;
+  }
+  .abt-title em { font-style: normal; background: linear-gradient(135deg, #ffb454, #ff8a3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .abt-lead { margin: 0 0 18px; color: #e3d5bd; font-size: 1.15rem; max-width: 52ch; }
+  .abt-text { margin: 0 0 32px; color: #d3c4ac; max-width: 52ch; }
+
+  .abt-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .abt-btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 999px;
+    background: linear-gradient(135deg, #ffb454, #ff8a3d); color: #1a1109; font-weight: 600; text-decoration: none;
+    box-shadow: 0 10px 30px -8px rgba(255,138,61,.55); transition: transform .25s, box-shadow .25s;
+  }
+  .abt-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -8px rgba(255,138,61,.7); }
+  .abt-btn svg { width: 18px; height: 18px; }
+  .abt-btn--ghost { background: rgba(255,255,255,.07); color: #f6ecda; border: 1px solid rgba(255,255,255,.22); box-shadow: none; }
+  .abt-btn--ghost:hover { background: rgba(255,180,84,.16); box-shadow: none; }
+
+  /* collage: each photo drifts at its own speed on scroll */
+  .abt-collage { position: relative; height: 560px; }
+  .abt-photo {
+    position: absolute; overflow: hidden; margin: 0;
+    background: linear-gradient(160deg, #5a3b2e, #2a2018);
+    border: 5px solid rgba(255,255,255,.1);
+    box-shadow: 0 30px 56px -22px rgba(0,0,0,.85);
+    translate: 0 var(--abt-py, 0px);
+    will-change: translate;
+  }
+  .abt-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s cubic-bezier(.2,.7,.2,1); filter: saturate(1.05) brightness(.95); }
+  .abt-photo:hover img { transform: scale(1.08); }
+  .abt-photo--a { left: 0;   top: 0;    width: 62%; height: 360px; border-radius: 120px 120px 28px 28px; }
+  .abt-photo--b { right: 0;  top: 150px; width: 44%; height: 300px; border-radius: 28px; }
+  .abt-photo--c { left: 14%; bottom: 0; width: 40%; height: 210px; border-radius: 28px 28px 120px 28px; }
+
+  .abt-badge {
+    position: absolute; z-index: 3; right: 6%; bottom: 36px;
+    display: grid; gap: 2px; padding: 16px 22px; border-radius: 22px;
+    background: rgba(26,17,9,.62); border: 1px solid rgba(255,180,84,.35);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    translate: 0 var(--abt-py, 0px);
+    animation: abt-float 6s ease-in-out infinite alternate;
+  }
+  .abt-badge strong { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.5rem; color: #ffb454; line-height: 1.1; }
+  .abt-badge span { font-size: .85rem; color: #d3c4ac; }
+  @keyframes abt-float { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+
+  /* ---------- Stats ---------- */
+  .abt-stats {
+    list-style: none; margin: 96px 0 0; padding: 30px 20px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center;
+    border-radius: 30px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  .abt-stats li + li { border-left: 1px dashed rgba(255,180,84,.3); }
+  .abt-num { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -.03em; color: #f6ecda; }
+  .abt-num b { color: #ffb454; font-weight: 800; }
+  .abt-label { margin-top: 8px; color: #d3c4ac; font-size: .92rem; }
+
+  /* ---------- Values ---------- */
+  .abt-values { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .abt-value {
+    --abt-mx: 50%; --abt-my: 50%;
+    position: relative; overflow: hidden; isolation: isolate; height: 100%;
+    padding: 28px 24px; border-radius: 26px;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+    transition: transform .35s, border-color .35s;
+  }
+  .abt-value::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(240px circle at var(--abt-mx) var(--abt-my), rgba(255,180,84,.22), transparent 70%);
+  }
+  .abt-value:hover { transform: translateY(-6px); border-color: rgba(255,180,84,.55); }
+  .abt-value:hover::after { opacity: 1; }
+  .abt-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; margin-bottom: 18px; background: linear-gradient(135deg, #ffb454, #ff8a3d); color: #1a1109; }
+  .abt-icon svg { width: 24px; height: 24px; }
+  .abt-value h3 { margin: 0 0 8px; font-family: "Bricolage Grotesque", sans-serif; font-size: 1.25rem; letter-spacing: -.01em; color: #f6ecda; }
+  .abt-value p { margin: 0; color: #d3c4ac; font-size: .94rem; line-height: 1.55; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .abt.abt-js [data-abt-rise] { opacity: 0; translate: 0 34px; transition: opacity .9s cubic-bezier(.2,.7,.2,1), translate .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--abt-d, 0s); }
+  .abt.abt-js [data-abt-rise].is-in { opacity: 1; translate: 0 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    .abt-intro { grid-template-columns: 1fr; gap: 56px; }
+    .abt-collage { max-width: 560px; margin: 0 auto; width: 100%; }
+    .abt-values { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .abt-inner { padding: 80px 18px 90px; }
+    .abt-collage { height: 460px; }
+    .abt-photo--a { height: 290px; }
+    .abt-photo--b { top: 120px; height: 240px; }
+    .abt-photo--c { height: 170px; }
+    .abt-stats { grid-template-columns: repeat(2, 1fr); row-gap: 26px; margin-top: 64px; }
+    .abt-stats li:nth-child(3) { border-left: 0; }
+    .abt-values { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .abt-lights, .abt-route, .abt-badge { animation: none; }
+    .abt-travel { translate: none; }
+    .abt-photo, .abt-badge { translate: none; }
+    .abt.abt-js [data-abt-rise] { opacity: 1; translate: none; transition: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============ COPY FROM HERE ============ -->
+<section class="abt" aria-labelledby="abt-title">
+
+  <div class="abt-lights" aria-hidden="true"></div>
+
+  <div class="abt-travel" aria-hidden="true">
+    <svg viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="abt-hill" d="M0,-120 C70,-130 130,-70 125,0 C120,75 60,125 -10,118 C-85,110 -130,50 -122,-15 C-115,-80 -60,-112 0,-120Z"/>
+        <marker id="abt-pin" viewBox="0 0 24 24" refX="12" refY="12" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="4" fill="#ffb454" fill-opacity=".9"/>
+          <circle cx="12" cy="12" r="10" fill="none" stroke="#ffb454" stroke-opacity=".45" stroke-width="1.5"/>
+        </marker>
+      </defs>
+      <g fill="none" stroke="#ffb454" stroke-opacity=".12" stroke-width="1.4" transform="translate(210 820) rotate(-12)">
+        <use href="#abt-hill" transform="scale(.7)"/><use href="#abt-hill" transform="scale(1.1) rotate(8)"/>
+        <use href="#abt-hill" transform="scale(1.55) rotate(-6)"/><use href="#abt-hill" transform="scale(2.05) rotate(10)"/>
+        <use href="#abt-hill" transform="scale(2.6) rotate(-4)"/>
+      </g>
+      <g fill="none" stroke="#ffb454" stroke-opacity=".1" stroke-width="1.4" transform="translate(1250 200) rotate(20)">
+        <use href="#abt-hill" transform="scale(.6)"/><use href="#abt-hill" transform="scale(1) rotate(-9)"/>
+        <use href="#abt-hill" transform="scale(1.45) rotate(7)"/><use href="#abt-hill" transform="scale(1.95) rotate(-5)"/>
+      </g>
+      <path class="abt-route" d="M -20 720 C 220 600, 330 860, 560 690 S 900 430, 1100 560 S 1380 320, 1470 400"
+            fill="none" stroke="#ffb454" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 14"
+            marker-start="url(#abt-pin)" marker-mid="url(#abt-pin)" marker-end="url(#abt-pin)"/>
+      <text x="1400" y="960" text-anchor="end" fill="#ffb454" fill-opacity=".35" font-family="Figtree, sans-serif" font-size="15" letter-spacing="2">7.8731° N, 80.7718° E</text>
+    </svg>
+  </div>
+
+  <div class="abt-inner">
+
+    <!-- intro -->
+    <div class="abt-intro">
+      <div class="abt-copy">
+        <span class="abt-eyebrow" data-abt-rise>About us</span>
+        <h2 class="abt-title" id="abt-title" data-abt-rise style="--abt-d:.08s">About <em>Ceylon Opal</em> Travels</h2>
+        <p class="abt-lead" data-abt-rise style="--abt-d:.16s">Welcome to Ceylon Opal Travels. We specialize in crafting tailor-made, unforgettable journeys across Sri Lanka. From golden beaches and lush tea estates to ancient heritage sites and wildlife safaris, we handle every detail so you can experience paradise effortlessly.</p>
+        <p class="abt-text" data-abt-rise style="--abt-d:.24s">Like the opal, no two journeys of ours look the same. We listen first, then build your trip around your pace, your interests and your budget, with trusted local drivers, hand-picked stays and guides who know the island by heart.</p>
+        <div class="abt-actions" data-abt-rise style="--abt-d:.32s">
+          <a class="abt-btn" href="contact.html">Plan my trip
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="abt-btn abt-btn--ghost" href="packages.html">View packages</a>
+        </div>
+      </div>
+
+      <div class="abt-collage" data-abt-rise style="--abt-d:.1s">
+        <figure class="abt-photo abt-photo--a" data-abt-speed="-26">
+          <img src="images/sigiriya.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Sigiriya_Fortress%2C_Sri_Lanka.jpg/960px-Sigiriya_Fortress%2C_Sri_Lanka.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Sigiriya_Fortress%2C_Sri_Lanka.jpg?width=960" alt="Sigiriya rock fortress rising above the jungle" loading="lazy">
+        </figure>
+        <figure class="abt-photo abt-photo--b" data-abt-speed="32">
+          <img src="images/ella.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Nine_Arches_Bridge_in_Ella.jpg/960px-Nine_Arches_Bridge_in_Ella.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Nine_Arches_Bridge_in_Ella.jpg?width=960" alt="Nine Arches Bridge in Ella" loading="lazy">
+        </figure>
+        <figure class="abt-photo abt-photo--c" data-abt-speed="-14">
+          <img src="images/mirissa.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Mirissa_beach_aerial_%2829448581263%29.jpg/960px-Mirissa_beach_aerial_%2829448581263%29.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Mirissa_beach_aerial_%2829448581263%29.jpg?width=960" alt="Aerial view of Mirissa beach" loading="lazy">
+        </figure>
+        <div class="abt-badge" data-abt-speed="10">
+          <strong>Tailor-made</strong>
+          <span>Every journey, your way</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- stats (edit the numbers to match your business) -->
+    <ul class="abt-stats" data-abt-rise>
+      <li><div class="abt-num"><span data-abt-count="10">0</span><b>+</b></div><div class="abt-label">Years of experience</div></li>
+      <li><div class="abt-num"><span data-abt-count="2500">0</span><b>+</b></div><div class="abt-label">Happy travellers</div></li>
+      <li><div class="abt-num"><span data-abt-count="40">0</span><b>+</b></div><div class="abt-label">Destinations covered</div></li>
+      <li><div class="abt-num"><span data-abt-count="98">0</span><b>%</b></div><div class="abt-label">Would recommend us</div></li>
+    </ul>
+
+    <!-- values -->
+    <ul class="abt-values">
+      <li data-abt-rise>
+        <div class="abt-value">
+          <div class="abt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L12 16.6 6.6 19.6l1.2-6.1L3.3 9.3l6.1-.7z"/></svg></div>
+          <h3>Tailor-made trips</h3>
+          <p>Your itinerary is built around you, never copied from a template.</p>
+        </div>
+      </li>
+      <li data-abt-rise style="--abt-d:.1s">
+        <div class="abt-value">
+          <div class="abt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+          <h3>Local experts</h3>
+          <p>Island-born guides and drivers who know the hidden corners.</p>
+        </div>
+      </li>
+      <li data-abt-rise style="--abt-d:.2s">
+        <div class="abt-value">
+          <div class="abt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
+          <h3>Every detail handled</h3>
+          <p>Stays, transfers and activities arranged, so you just enjoy the ride.</p>
+        </div>
+      </li>
+      <li data-abt-rise style="--abt-d:.3s">
+        <div class="abt-value">
+          <div class="abt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></svg></div>
+          <h3>Support on the road</h3>
+          <p>A real person on call throughout your trip, whenever you need us.</p>
+        </div>
+      </li>
+    </ul>
+
+  </div>
+</section>
+
+<script>
+  /* photo fallback links */
+  document.querySelectorAll('.abt-photo img').forEach(function (i) {
+    i.addEventListener('error', function () {
+      var fb = (i.getAttribute('data-fb') || '').split(' ').filter(Boolean);
+      if (fb.length) { i.setAttribute('data-fb', fb.slice(1).join(' ')); i.src = fb[0]; }
+      else { i.style.display = 'none'; }
+    });
+  });
+
+  (function () {
+    var sec = document.querySelector('.abt');
+    if (!sec) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var counters = sec.querySelectorAll('[data-abt-count]');
+
+    /* final numbers for reduced motion or no observer support */
+    function setFinal() { counters.forEach(function (n) { n.textContent = Number(n.dataset.abtCount).toLocaleString(); }); }
+    if (reduce || !('IntersectionObserver' in window)) { setFinal(); return; }
+
+    /* reveal on scroll */
+    sec.classList.add('abt-js');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    sec.querySelectorAll('[data-abt-rise]').forEach(function (el) { io.observe(el); });
+
+    /* count-up numbers when the stats come into view */
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        cio.unobserve(e.target);
+        var n = e.target, end = Number(n.dataset.abtCount), t0 = performance.now(), dur = 1800;
+        (function step(now) {
+          var p = Math.min((now - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
+          n.textContent = Math.round(end * eased).toLocaleString();
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (n) { cio.observe(n); });
+
+    /* scroll parallax: photos and badge drift at different speeds, map moves slowly */
+    var drifters = sec.querySelectorAll('[data-abt-speed]');
+    var collage = sec.querySelector('.abt-collage');
+    var ticking = false;
+    function update() {
+      var vh = innerHeight;
+      sec.style.setProperty('--abt-sy', (-sec.getBoundingClientRect().top).toFixed(1));
+      var r = collage.getBoundingClientRect();
+      var t = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2)));   /* -1 .. 1 */
+      drifters.forEach(function (d) { d.style.setProperty('--abt-py', (t * Number(d.dataset.abtSpeed)).toFixed(1) + 'px'); });
+      ticking = false;
+    }
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+
+    /* cursor glow on the value cards */
+    if (!matchMedia('(hover: none)').matches) {
+      sec.querySelectorAll('.abt-value').forEach(function (c) {
+        c.addEventListener('pointermove', function (e) {
+          var r = c.getBoundingClientRect();
+          c.style.setProperty('--abt-mx', (e.clientX - r.left) + 'px');
+          c.style.setProperty('--abt-my', (e.clientY - r.top) + 'px');
+        });
+      });
+    }
+  })();
+</script>
+<!-- ============ COPY UNTIL HERE ============ -->
+
+</body>
+</html>
 
 
 
@@ -1715,48 +2091,79 @@ https://templatemo.com/tm-583-festava-live
 
 
 
-        <section class="about-section section-padding" id="section_2">
-            <div class="container">
-                <div class="row">
-
-                    <div class="col-lg-6 col-12 mb-4 mb-lg-0 d-flex align-items-center">
-                        <div class="services-info">
-                            <h2 class="text-white mb-4">About Ceylon Opal Travels</h2>
-
-                            <p class="text-white">Welcome to Ceylon Opal Travels. We specialize in crafting tailor-made, unforgettable journeys across Sri Lanka. From golden beaches and lush tea estates to ancient heritage sites and wildlife safaris, we handle every detail so you can experience paradise effortlessly.</p>
-
-                            <h6 class="text-white mt-4">🌴 Tailor-Made & Private Itineraries</h6>
-
-                            <p class="text-white">Every traveler is unique. We customize every aspect of your tour—from luxury vehicles and private drivers to handpicked hotels—matching your exact pace, budget, and preference.</p>
-
-                            <h6 class="text-white mt-4">⭐ 24/7 Dedicated Local Support</h6>
-
-                            <p class="text-white">From the moment you land at Colombo Airport until your flight home, our team provides seamless round-the-clock assistance for a stress-free holiday.</p>
-                        </div>
-                    </div>
-
-                    <div class="col-lg-6 col-12">
-                        <div class="about-text-wrap">
-                            <img src="images/pexels-alexander-suhorucov-6457579.jpg" class="about-image img-fluid">
-
-                            <!-- <div class="about-text-info d-flex">
-                                <div class="d-flex">
-                                    <i class="about-text-icon bi-person"></i>
-                                </div>
 
 
-                                <div class="ms-4">
-                                    <h3>a happy moment</h3>
 
-                                    <p class="mb-0">your amazing festival experience with us</p>
-                                </div>
-                            </div> -->
-                        </div>
-                    </div>
 
-                </div>
-            </div>
-        </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -2895,149 +3302,892 @@ https://templatemo.com/tm-583-festava-live
  -->
 
 
-        <section style="
-            background-image: url('images/edward-unsplash-blur.webp');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            min-height: 1000px;
-            ">
-         <!-- Your content here -->
-        </section>
+       
     </main>
 
 
-    <footer class="site-footer">
-        <div class="site-footer-top">
-            <div class="container">
-                <div class="row">
 
-                    <div class="col-lg-6 col-12">
-                        <h2 class="text-white mb-lg-0">Ceylon Opal Travels</h2>
-                    </div>
 
-                    <div class="col-lg-6 col-12 d-flex justify-content-lg-end align-items-center">
-                        <ul class="social-icon d-flex justify-content-lg-end">
-                            <li class="social-icon-item">
-                                 <a href="https://www.facebook.com/people/Ceylon-Opal-Travels/61595740661479/?mibextid=wwXIfr&rdid=UPveagyUs8LOv6K0&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F14sXQhsPY43%2F%3Fmibextid%3DwwXIfr" class="social-icon-link">
-                                    <span class="bi-facebook"></span>
-                                </a>
-                            </li>
 
-                            <li class="social-icon-item">
-                                <a href="https://www.instagram.com/ceylonopaltravels?vrfl=MThzdWtlY25lY3kxbw%3D%3D&utm_source=qr" class="social-icon-link">
-                                   <span class="bi-instagram"></span>
-                                 </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journey Across Sri Lanka</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ JOURNEY: scroll-driven travel story (light, cozy) ============ */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fbf1e3; color: #2a1c12; font-family: "Figtree", system-ui, sans-serif; line-height: 1.6; }
+
+  /* the tall scroll track; the stage inside stays pinned while you scroll through it */
+  .jny { position: relative; height: 500vh; height: 500svh; background: linear-gradient(180deg, #fdf6ea 0%, #faecd9 55%, #f7e6d0 100%); }
+  .jny-stage {
+    position: sticky; top: 0; height: 100vh; height: 100svh;
+    display: flex; flex-direction: column; overflow: hidden; isolation: isolate;
+  }
+  /* warm grain */
+  .jny-stage::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .28  0 0 0 0 .12  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  /* ----- atmosphere: sun glow, drifting clouds ----- */
+  .jny-glow {
+    position: absolute; z-index: -2; right: -8%; top: -18%; width: 70vmax; height: 70vmax; border-radius: 50%;
+    background: #ffd9a8; filter: blur(90px); opacity: .7; pointer-events: none;
+    transition: background 1.2s ease; translate: 0 calc(var(--jny-p, 0) * 60px);
+  }
+  .jny-cloud { position: absolute; z-index: -1; pointer-events: none; border-radius: 999px; background: rgba(255,255,255,.75); filter: blur(24px); }
+  .jny-cloud--a { width: 380px; height: 90px; left: 6%;  top: 16%; translate: calc(var(--jny-p, 0) * -240px) 0; }
+  .jny-cloud--b { width: 520px; height: 110px; right: 4%; top: 46%; translate: calc(var(--jny-p, 0) * 300px) 0; opacity: .8; }
+  .jny-cloud--c { width: 300px; height: 70px; left: 38%; top: 8%;  translate: calc(var(--jny-p, 0) * -140px) 0; opacity: .7; }
+
+  /* ----- top bar ----- */
+  .jny-top { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 26px 28px 0; max-width: 1240px; width: 100%; margin: 0 auto; }
+  .jny-label { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px; background: rgba(255,159,67,.16); border: 1px solid rgba(201,115,58,.3); color: #a8561f; font-size: .85rem; font-weight: 600; letter-spacing: .04em; }
+  .jny-nav { display: flex; gap: 8px; }
+  .jny-nav button {
+    width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+    font: 700 .85rem "Bricolage Grotesque", sans-serif; color: #8a6a4d;
+    background: rgba(255,255,255,.7); border: 1px solid rgba(201,115,58,.28);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    transition: transform .3s, background .3s, color .3s, box-shadow .3s;
+  }
+  .jny-nav button:hover { transform: translateY(-2px); }
+  .jny-nav button.is-active { background: linear-gradient(135deg, #ffb454, #ff8a3d); color: #1a1109; border-color: transparent; box-shadow: 0 10px 24px -8px rgba(255,138,61,.65); transform: scale(1.1); }
+
+  /* ----- main: copy + photo ----- */
+  .jny-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; max-width: 1240px; width: 100%; margin: 0 auto; padding: 0 28px; }
+
+  .jny-copy { position: relative; min-height: 400px; }
+  .jny-ch { position: absolute; inset: 0 auto auto 0; width: 100%; pointer-events: none; }
+  .jny-ch.is-active { pointer-events: auto; }
+  .jny-ch > * { opacity: 0; translate: 0 30px; transition: opacity .6s ease, translate .7s cubic-bezier(.2,.7,.2,1); }
+  .jny-ch.is-before > * { translate: 0 -30px; }
+  .jny-ch.is-active > * { opacity: 1; translate: 0 0; transition-delay: calc(var(--k, 0) * .09s + .25s); }
+  .jny-ch > :nth-child(1) { --k: 0; } .jny-ch > :nth-child(2) { --k: 1; } .jny-ch > :nth-child(3) { --k: 2; }
+  .jny-ch > :nth-child(4) { --k: 3; } .jny-ch > :nth-child(5) { --k: 4; }
+
+  .jny-num {
+    position: absolute; z-index: -1; left: -8px; top: -70px; margin: 0;
+    font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: clamp(8rem, 18vw, 15rem); line-height: 1; letter-spacing: -.05em;
+    color: transparent; -webkit-text-stroke: 1.5px rgba(201,115,58,.22);
+  }
+  .jny-kicker { margin: 0 0 14px; color: #b8672f; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .82rem; }
+  .jny-title { margin: 0 0 18px; color: #2a1c12; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: clamp(2.4rem, 5.2vw, 4.4rem); line-height: .98; letter-spacing: -.035em; }
+  .jny-title em { font-style: normal; background: linear-gradient(135deg, #e8741f, #ff9f43); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .jny-desc { margin: 0 0 22px; color: #6b5a49; font-size: 1.1rem; max-width: 46ch; }
+  .jny-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .jny-chips span { padding: 7px 15px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid rgba(201,115,58,.25); color: #6b4a2e; font-size: .88rem; font-weight: 500; }
+  .jny-btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 999px;
+    background: linear-gradient(135deg, #ffb454, #ff8a3d); color: #1a1109; font-weight: 600; text-decoration: none;
+    box-shadow: 0 10px 30px -8px rgba(255,138,61,.55); transition: transform .25s, box-shadow .25s;
+  }
+  .jny-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -8px rgba(255,138,61,.7); }
+  .jny-btn svg { width: 18px; height: 18px; }
+
+  /* ----- photo frame (arch) ----- */
+  .jny-visual { position: relative; justify-self: center; }
+  .jny-frame {
+    --jny-rx: 0deg; --jny-ry: 0deg; --jny-mx: 50%; --jny-my: 50%;
+    position: relative; overflow: hidden; isolation: isolate;
+    height: min(62vh, 580px); height: min(62svh, 580px); aspect-ratio: 4 / 5;
+    border-radius: 999px 999px 34px 34px;
+    background: linear-gradient(160deg, #e8c9a4, #c9915f);
+    border: 7px solid #fffaf2;
+    box-shadow: 0 40px 70px -30px rgba(90,52,20,.65);
+    transform: perspective(1100px) rotateX(var(--jny-rx)) rotateY(var(--jny-ry));
+    transition: transform .25s ease-out;
+  }
+  .jny-layer { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 1.1s cubic-bezier(.75, 0, .2, 1); }
+  .jny-layer.is-shown { clip-path: inset(0 0 0 0); }
+  .jny-layer img {
+    position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; display: block;
+    transform: translateY(calc((var(--jny-t, .5) - .5) * -34px)) scale(1.05);
+  }
+  .jny-sheen { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(280px circle at var(--jny-mx) var(--jny-my), rgba(255,200,120,.35), transparent 70%); mix-blend-mode: soft-light; }
+  .jny-visual:hover .jny-sheen { opacity: 1; }
+  .jny-frame::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to top, rgba(40,22,10,.5), transparent 38%); }
+  .jny-loc {
+    position: absolute; z-index: 4; left: 50%; bottom: 22px; translate: -50% 0; white-space: nowrap;
+    padding: 8px 16px; border-radius: 999px; color: #fff; font-size: .85rem; font-weight: 500;
+    background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.4);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  }
+  .jny-loc b { font-weight: 600; }
+
+  /* spinning circular badge, turns with scroll */
+  .jny-badge {
+    position: absolute; z-index: 5; left: -46px; bottom: 56px; width: 124px; height: 124px; border-radius: 50%;
+    background: #fffaf2; box-shadow: 0 18px 36px -14px rgba(90,52,20,.55); display: grid; place-items: center;
+  }
+  .jny-badge svg.jny-ring { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); rotate: calc(var(--jny-rot, 0) * 1deg); }
+  .jny-badge text { font: 600 11.5px "Figtree", sans-serif; letter-spacing: 2.6px; fill: #b8672f; }
+  .jny-badge .jny-core { position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, #ffb454, #ff8a3d); color: #1a1109; }
+  .jny-badge .jny-core svg { width: 24px; height: 24px; }
+
+  /* ----- route with the flying plane ----- */
+  .jny-route { flex: none; position: relative; height: 190px; width: 100%; max-width: 1440px; margin: 0 auto; }
+  .jny-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .jny-base, .jny-draw { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .jny-base { stroke: #c9733a; stroke-opacity: .4; stroke-width: 3; stroke-dasharray: 1 11; }
+  .jny-draw { stroke: #e8741f; stroke-width: 4; }
+  .jny-pin { position: absolute; width: 20px; height: 20px; translate: -50% -50%; border-radius: 50%; background: #fffaf2; border: 3px solid #d9a371; transition: background .4s, border-color .4s, transform .4s; }
+  .jny-pin span { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; white-space: nowrap; font-size: .8rem; font-weight: 600; color: #9a8a76; transition: color .4s; }
+  .jny-pin.is-hit { background: #ff8a3d; border-color: #fff; transform: scale(1.25); box-shadow: 0 0 0 6px rgba(255,138,61,.22); }
+  .jny-pin.is-hit span { color: #a8561f; }
+  .jny-plane { position: absolute; left: 0; top: 0; width: 46px; height: 46px; display: grid; place-items: center; color: #e8741f; filter: drop-shadow(0 10px 8px rgba(120,60,20,.28)); will-change: transform; }
+  .jny-plane svg { width: 100%; height: 100%; }
+  .jny-hint { position: absolute; left: 50%; bottom: 12px; translate: -50% 0; font-size: .82rem; color: #9a8a76; letter-spacing: .1em; text-transform: uppercase; transition: opacity .5s; animation: jny-bob 1.8s ease-in-out infinite alternate; }
+  .jny-hint.is-gone { opacity: 0; }
+  @keyframes jny-bob { from { transform: translateY(0); } to { transform: translateY(6px); } }
+
+  /* ----- responsive ----- */
+  @media (max-width: 860px) {
+    .jny-top { padding: 18px 18px 0; }
+    .jny-label { font-size: .78rem; padding: 6px 12px; }
+    .jny-nav button { width: 40px; height: 40px; }
+    .jny-main { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 20px; padding: 0 18px; align-content: center; }
+    .jny-visual { order: -1; }
+    .jny-frame { height: min(34vh, 300px); height: min(34svh, 300px); }
+    .jny-badge { width: 84px; height: 84px; left: -20px; bottom: 30px; }
+    .jny-badge .jny-core { width: 32px; height: 32px; } .jny-badge .jny-core svg { width: 17px; height: 17px; }
+    .jny-badge text { font-size: 11px; letter-spacing: 2px; }
+    .jny-copy { min-height: 300px; }
+    .jny-num { font-size: 7rem; top: -40px; }
+    .jny-title { font-size: 2.2rem; margin-bottom: 12px; }
+    .jny-desc { font-size: .98rem; margin-bottom: 14px; }
+    .jny-chips { margin-bottom: 16px; }
+    .jny-route { height: 130px; }
+    .jny-pin span { font-size: .7rem; bottom: 24px; }
+    .jny-plane { width: 38px; height: 38px; }
+  }
+  @media (max-height: 640px) and (min-width: 861px) { .jny-frame { height: 52vh; } .jny-copy { min-height: 340px; } }
+
+  /* reduced motion: no pinned scrolling, chapters switch with the number buttons */
+  .jny.jny-static { height: auto; }
+  .jny.jny-static .jny-stage { position: relative; height: auto; min-height: 100vh; }
+  .jny.jny-static .jny-hint { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .jny-cloud, .jny-glow { translate: none; }
+    .jny-hint { animation: none; }
+    .jny-ch > *, .jny-layer, .jny-frame { transition: none; }
+    .jny-badge svg.jny-ring { rotate: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============ COPY FROM HERE ============ -->
+<section class="jny" aria-labelledby="jny-heading">
+  <div class="jny-stage">
+
+    <div class="jny-glow" aria-hidden="true"></div>
+    <div class="jny-cloud jny-cloud--a" aria-hidden="true"></div>
+    <div class="jny-cloud jny-cloud--b" aria-hidden="true"></div>
+    <div class="jny-cloud jny-cloud--c" aria-hidden="true"></div>
+
+    <div class="jny-top">
+      <h2 class="jny-label" id="jny-heading">Journey across Sri Lanka</h2>
+      <div class="jny-nav" role="group" aria-label="Chapters"></div>
+    </div>
+
+    <div class="jny-main">
+
+      <div class="jny-copy">
+
+        <article class="jny-ch" data-name="Heritage" data-loc="Sigiriya" data-coords="7.96° N, 80.76° E" data-glow="#ffd9a8">
+          <p class="jny-num" aria-hidden="true">01</p>
+          <p class="jny-kicker">Chapter 01 &middot; Cultural Triangle</p>
+          <h3 class="jny-title">Walk through <em>ancient</em> kingdoms</h3>
+          <p class="jny-desc">Climb a 5th-century rock fortress at sunrise and wander temples that have stood for over two thousand years.</p>
+          <div class="jny-chips"><span>Sigiriya</span><span>Dambulla</span><span>Polonnaruwa</span></div>
+          <a class="jny-btn" href="packages.html">Explore heritage trips
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+
+        <article class="jny-ch" data-name="Tea hills" data-loc="Nuwara Eliya" data-coords="6.97° N, 80.77° E" data-glow="#d4e8c8">
+          <p class="jny-num" aria-hidden="true">02</p>
+          <p class="jny-kicker">Chapter 02 &middot; Hill Country</p>
+          <h3 class="jny-title">Drift through <em>misty</em> tea hills</h3>
+          <p class="jny-desc">Ride the scenic train, taste Ceylon tea at the source and hike ridges with views that roll on forever.</p>
+          <div class="jny-chips"><span>Kandy</span><span>Nuwara Eliya</span><span>Ella</span></div>
+          <a class="jny-btn" href="packages.html">Explore hill trips
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+
+        <article class="jny-ch" data-name="Safari" data-loc="Yala National Park" data-coords="6.37° N, 81.50° E" data-glow="#ffe3a1">
+          <p class="jny-num" aria-hidden="true">03</p>
+          <p class="jny-kicker">Chapter 03 &middot; Wildlife</p>
+          <h3 class="jny-title">Meet the <em>wild</em> at first light</h3>
+          <p class="jny-desc">Roll out at dawn by jeep in search of leopards, elephants and crocodiles in one of Asia's best safari parks.</p>
+          <div class="jny-chips"><span>Yala</span><span>Udawalawe</span><span>Wilpattu</span></div>
+          <a class="jny-btn" href="packages.html">Explore safari trips
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+
+        <article class="jny-ch" data-name="Coast" data-loc="Mirissa" data-coords="5.95° N, 80.45° E" data-glow="#f5b3a0">
+          <p class="jny-num" aria-hidden="true">04</p>
+          <p class="jny-kicker">Chapter 04 &middot; South Coast</p>
+          <h3 class="jny-title">Slow down on <em>golden</em> shores</h3>
+          <p class="jny-desc">Finish with warm sand, whale watching and sunsets on the old Dutch ramparts of Galle Fort.</p>
+          <div class="jny-chips"><span>Mirissa</span><span>Galle Fort</span><span>Unawatuna</span></div>
+          <a class="jny-btn" href="contact.html">Plan my trip
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+
+      </div>
+
+      <div class="jny-visual">
+        <div class="jny-frame">
+          <div class="jny-layer"><img src="images/sigiriya.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Sigiriya_Fortress%2C_Sri_Lanka.jpg/960px-Sigiriya_Fortress%2C_Sri_Lanka.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Sigiriya_Fortress%2C_Sri_Lanka.jpg?width=960" alt="Sigiriya rock fortress above the jungle"></div>
+          <div class="jny-layer"><img src="images/nuwara-eliya.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Sri_Lanka%2C_Tea_plantations_near_Nuwara_Eliya%2C_Tea_estate.jpg/960px-Sri_Lanka%2C_Tea_plantations_near_Nuwara_Eliya%2C_Tea_estate.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Lanka%2C_Tea_plantations_near_Nuwara_Eliya%2C_Tea_estate.jpg?width=960" alt="Tea plantations near Nuwara Eliya"></div>
+          <div class="jny-layer"><img src="images/yala.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Leopard_in_Yala_National_Park.jpg/960px-Leopard_in_Yala_National_Park.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Leopard_in_Yala_National_Park.jpg?width=960" alt="Leopard in Yala National Park"></div>
+          <div class="jny-layer"><img src="images/mirissa.jpg" data-fb="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Mirissa_beach_aerial_%2829448581263%29.jpg/960px-Mirissa_beach_aerial_%2829448581263%29.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Mirissa_beach_aerial_%2829448581263%29.jpg?width=960" alt="Aerial view of Mirissa beach"></div>
+          <div class="jny-sheen"></div>
+          <div class="jny-loc"><b data-jny-place>Sigiriya</b> &middot; <span data-jny-coords>7.96&deg; N, 80.76&deg; E</span></div>
         </div>
 
-        <div class="container">
-            <div class="row">
-
-                <div class="col-lg-6 col-12 mb-4 pb-2">
-                    <h5 class="site-footer-title mb-3">Links</h5>
-
-                    <ul class="site-footer-links">
-                        <li class="site-footer-link-item">
-                            <a href="#" class="site-footer-link">Home</a>
-                        </li>
-
-                        <li class="site-footer-link-item">
-                            <a href="#" class="site-footer-link">About</a>
-                        </li>
-
-                        <li class="site-footer-link-item">
-                            <a href="#" class="site-footer-link">Destinations</a>
-                        </li>
-
-                        <li class="site-footer-link-item">
-                            <a href="#" class="site-footer-link">Schedule</a>
-                        </li>
-
-                        <li class="site-footer-link-item">
-                            <a href="#" class="site-footer-link">Tours Packages</a>
-                        </li>
-
-                        <li class="site-footer-link-item">
-                            <a href="#" class="site-footer-link">Contact</a>
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-3 col-md-6 col-12 mb-4 mb-lg-0">
-                    <h5 class="site-footer-title mb-3">Have a question?</h5>
-
-                    <p class="text-white d-flex mb-1">
-                        <a href="tel: 090-080-0760" class="site-footer-link">
-                            +94 74 375 7053
-                        </a>
-                    </p>
-
-                    <p class="text-white d-flex">
-                        <a href="mailto:ceylonopaltravels@gmail.com" class="site-footer-link">
-                            ceylonopaltravels@gmail.com
-                        </a>
-                    </p>
-                </div>
-
-                <div class="col-lg-3 col-md-6 col-11 mb-4 mb-lg-0 mb-md-0">
-                    <h5 class="site-footer-title mb-3">Location</h5>
-
-                    <p class="text-white d-flex mt-3 mb-2">
-                        Ceylon Opal Travels,<br> Hawpe, Imaduwa,<br> Galle, <br>Sri Lanka </p>
-
-                    <!-- <a class="link-fx-1 color-contrast-higher mt-3" href="#">
-                        <span>Our Maps</span>
-                        <svg class="icon" viewBox="0 0 32 32" aria-hidden="true">
-                            <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="16" cy="16" r="15.5"></circle>
-                                <line x1="10" y1="18" x2="16" y2="12"></line>
-                                <line x1="16" y1="12" x2="22" y2="18"></line>
-                            </g>
-                        </svg>
-                    </a> -->
-                </div>
-            </div>
+        <div class="jny-badge" aria-hidden="true">
+          <svg class="jny-ring" viewBox="0 0 120 120">
+            <defs><path id="jny-circ" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+            <text><textPath href="#jny-circ">SRI LANKA &#8226; ISLAND OF WONDERS &#8226; </textPath></text>
+          </svg>
+          <span class="jny-core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="currentColor"/></svg></span>
         </div>
+      </div>
+    </div>
 
-        <div class="site-footer-bottom">
-            <div class="container">
-                <div class="row">
+    <div class="jny-route" aria-hidden="true">
+      <svg class="jny-svg" viewBox="0 0 1440 190" preserveAspectRatio="none">
+        <defs><clipPath id="jny-clip"><rect class="jny-clip-rect" x="0" y="-40" width="0" height="260"/></clipPath></defs>
+        <path class="jny-base"/>
+        <path class="jny-draw" clip-path="url(#jny-clip)"/>
+      </svg>
+      <div class="jny-plane">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 2.5L2.8 10.4c-.8.3-.8 1.4 0 1.7l5.6 2.1 2.1 5.6c.3.8 1.4.8 1.7 0L21.5 2.5z"/><path d="M8.4 14.2l13-11.7-9.9 14.9z" fill="#fffaf2" fill-opacity=".55"/></svg>
+      </div>
+      <div class="jny-hint">Scroll to travel</div>
+    </div>
 
-                    <div class="col-lg-3 col-12 mt-5">
-                        <p class="copyright-text">Copyright © 2026 Ceylon Opal Travels</p>
-                        <!-- <p class="copyright-text">Distributed by: <a href="https://themewagon.com">ThemeWagon</a></p> -->
-                    </div>
+  </div>
+</section>
 
-                    <div class="col-lg-8 col-12 mt-lg-5">
-                        <ul class="site-footer-links">
-                            <li class="site-footer-link-item">
-                                <a href="#" class="site-footer-link">Terms &amp; Conditions</a>
-                            </li>
+<script>
+  (function () {
+    var sec = document.querySelector('.jny');
+    if (!sec) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stage = sec.querySelector('.jny-stage');
+    var chapters = Array.prototype.slice.call(sec.querySelectorAll('.jny-ch'));
+    var layers = Array.prototype.slice.call(sec.querySelectorAll('.jny-layer'));
+    var frame = sec.querySelector('.jny-frame');
+    var nav = sec.querySelector('.jny-nav');
+    var route = sec.querySelector('.jny-route');
+    var plane = sec.querySelector('.jny-plane');
+    var clipRect = sec.querySelector('.jny-clip-rect');
+    var glow = sec.querySelector('.jny-glow');
+    var hint = sec.querySelector('.jny-hint');
+    var place = sec.querySelector('[data-jny-place]');
+    var coords = sec.querySelector('[data-jny-coords]');
+    var N = chapters.length, W = 1440, H = 190, X0 = .03, X1 = .97;
+    var cur = -1, rw = 1, rh = 1;
 
-                            <li class="site-footer-link-item">
-                                <a href="#" class="site-footer-link">Privacy Policy</a>
-                            </li>
+    /* photo fallback links */
+    sec.querySelectorAll('.jny-layer img').forEach(function (i) {
+      i.addEventListener('error', function () {
+        var fb = (i.getAttribute('data-fb') || '').split(' ').filter(Boolean);
+        if (fb.length) { i.setAttribute('data-fb', fb.slice(1).join(' ')); i.src = fb[0]; }
+        else { i.style.display = 'none'; }
+      });
+    });
 
-                            <li class="site-footer-link-item">
-                                <a href="#" class="site-footer-link">Your Feedback</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
+    /* ---- route: a gently winding line, x always increases so we can clip it ---- */
+    function yAt(x) {
+      var u = x / W;
+      return 98 + 34 * Math.sin(u * Math.PI * 3.1 + .6) + 12 * Math.sin(u * Math.PI * 9);
+    }
+    var d = [];
+    for (var k = 0; k <= 140; k++) {
+      var px = (X0 + (X1 - X0) * k / 140) * W;
+      d.push((k ? 'L' : 'M') + px.toFixed(1) + ' ' + yAt(px).toFixed(1));
+    }
+    sec.querySelector('.jny-base').setAttribute('d', d.join(' '));
+    sec.querySelector('.jny-draw').setAttribute('d', d.join(' '));
 
-    <!--
+    /* pins + number buttons */
+    var pins = chapters.map(function (c, i) {
+      var xf = X0 + (X1 - X0) * ((i + .5) / N);
+      var pin = document.createElement('div');
+      pin.className = 'jny-pin';
+      pin.style.left = (xf * 100) + '%';
+      pin.style.top = (yAt(xf * W) / H * 100) + '%';
+      pin.innerHTML = '<span>' + c.dataset.name + '</span>';
+      pin._xf = xf;
+      route.appendChild(pin);
 
-T e m p l a t e M o
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = '0' + (i + 1);
+      b.setAttribute('aria-label', 'Go to chapter ' + (i + 1) + ': ' + c.dataset.name);
+      b.addEventListener('click', function () {
+        if (reduce) { setChapter(i); render((i + .5) / N, .5); return; }
+        var r = sec.getBoundingClientRect(), range = r.height - innerHeight;
+        scrollTo({ top: scrollY + r.top + range * ((i + .5) / N), behavior: 'smooth' });
+      });
+      nav.appendChild(b);
+      return pin;
+    });
+    var buttons = nav.querySelectorAll('button');
 
--->
+    function measure() { rw = route.clientWidth || 1; rh = route.clientHeight || 1; }
+
+    /* ---- chapter switching: copy, photo curtain, glow colour ---- */
+    function setChapter(idx) {
+      if (idx === cur) return;
+      cur = idx;
+      chapters.forEach(function (c, i) {
+        c.classList.toggle('is-active', i === idx);
+        c.classList.toggle('is-before', i < idx);
+      });
+      layers.forEach(function (l, i) { l.classList.toggle('is-shown', i <= idx); });
+      buttons.forEach(function (b, i) { b.classList.toggle('is-active', i === idx); });
+      glow.style.background = chapters[idx].dataset.glow;
+      place.textContent = chapters[idx].dataset.loc;
+      coords.innerHTML = chapters[idx].dataset.coords.replace('°', '&deg;').replace('°', '&deg;');
+    }
+
+    /* ---- per-frame visuals from scroll progress p (0..1) and chapter progress t (0..1) ---- */
+    function render(p, t) {
+      var xf = X0 + (X1 - X0) * p, x = xf * W, y = yAt(x);
+      clipRect.setAttribute('width', x.toFixed(1));
+      var slope = (yAt(x + 4) - yAt(x - 4)) / 8;
+      var ang = Math.atan2(slope * (rh / H), (rw / W)) * 180 / Math.PI;
+      plane.style.transform = 'translate(' + (xf * rw - 23).toFixed(1) + 'px,' + (y / H * rh - 23).toFixed(1) + 'px) rotate(' + ang.toFixed(1) + 'deg)';
+      pins.forEach(function (pin) { pin.classList.toggle('is-hit', xf >= pin._xf); });
+      stage.style.setProperty('--jny-p', p.toFixed(4));
+      frame.style.setProperty('--jny-t', t.toFixed(3));
+      stage.style.setProperty('--jny-rot', (p * 720).toFixed(1));
+      hint.classList.toggle('is-gone', p > .03);
+    }
+
+    function update() {
+      var r = sec.getBoundingClientRect(), range = Math.max(1, r.height - innerHeight);
+      var p = Math.max(0, Math.min(1, -r.top / range));
+      var f = p * N, idx = Math.min(N - 1, Math.floor(f));
+      setChapter(idx);
+      render(p, f - idx);
+      ticking = false;
+    }
+
+    var ticking = false;
+    addEventListener('resize', function () { measure(); reduce ? render((Math.max(cur, 0) + .5) / N, .5) : update(); });
+    measure();
+
+    if (reduce) {
+      /* no pinned scroll: show chapters with the buttons */
+      sec.classList.add('jny-static');
+      setChapter(0); render(.5 / N, .5);
+    } else {
+      addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+      update();
+
+      /* mouse: the photo frame tilts toward the cursor and catches a warm light */
+      if (!matchMedia('(hover: none)').matches) {
+        var vis = sec.querySelector('.jny-visual');
+        stage.addEventListener('pointermove', function (e) {
+          var r = frame.getBoundingClientRect();
+          var nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+          var cx = Math.max(-.5, Math.min(1.5, nx)), cy = Math.max(-.5, Math.min(1.5, ny));
+          frame.style.setProperty('--jny-rx', ((.5 - cy) * 9).toFixed(2) + 'deg');
+          frame.style.setProperty('--jny-ry', ((cx - .5) * 12).toFixed(2) + 'deg');
+          frame.style.setProperty('--jny-mx', (nx * 100) + '%');
+          frame.style.setProperty('--jny-my', (ny * 100) + '%');
+        });
+        stage.addEventListener('pointerleave', function () {
+          frame.style.setProperty('--jny-rx', '0deg');
+          frame.style.setProperty('--jny-ry', '0deg');
+        });
+      }
+    }
+  })();
+</script>
+<!-- ============ COPY UNTIL HERE ============ -->
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footer - Ceylon Opal Travels</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============ FOOTER (dark, cozy) ============ */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #120e0b; color: #f6ecda; font-family: "Figtree", system-ui, sans-serif; line-height: 1.6; }
+
+  .ftr {
+    position: relative; isolation: isolate; overflow: clip;
+    background:
+      radial-gradient(55% 50% at 10% 0%,  rgba(255,160,70,.20), transparent 70%),
+      radial-gradient(45% 45% at 95% 30%, rgba(224,104,62,.15), transparent 70%),
+      radial-gradient(60% 45% at 50% 105%, rgba(255,190,100,.12), transparent 70%),
+      linear-gradient(180deg, #140f0b 0%, #0e0a08 100%);
+    border-top: 1px solid rgba(255,180,84,.18);
+  }
+  .ftr::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .85  0 0 0 0 .65  0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      linear-gradient(to bottom, #120e0b 0%, transparent 10%);
+  }
+
+  /* lantern lights */
+  .ftr-lights {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    --d: rgba(255,200,120,.5), rgba(255,190,110,.14) 7px, transparent 16px;
+    background:
+      radial-gradient(circle at  6% 30%, var(--d)), radial-gradient(circle at 24% 80%, var(--d)),
+      radial-gradient(circle at 52% 14%, var(--d)), radial-gradient(circle at 74% 70%, var(--d)),
+      radial-gradient(circle at 92% 20%, var(--d));
+    animation: ftr-twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes ftr-twinkle { from { opacity: .4; } to { opacity: 1; } }
+
+  /* cursor light */
+  .ftr-spot {
+    position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .6s;
+    background: radial-gradient(420px circle at var(--ftr-px, 50%) var(--ftr-py, 50%), rgba(255,180,84,.14), transparent 70%);
+  }
+  .ftr:hover .ftr-spot { opacity: 1; }
+
+  /* big faint watermark that slides up on scroll */
+  .ftr-mark {
+    position: absolute; left: 50%; bottom: -.18em; z-index: -1; pointer-events: none; white-space: nowrap;
+    font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; letter-spacing: -.04em; line-height: 1;
+    font-size: clamp(4rem, 15vw, 13rem);
+    color: transparent; -webkit-text-stroke: 1.5px rgba(255,180,84,.16);
+    translate: -50% calc(var(--ftr-p, 0) * 22%);
+    opacity: calc(.4 + var(--ftr-p, 0) * 0);
+  }
+
+  .ftr-inner { max-width: 1200px; margin: 0 auto; padding: 72px 28px 0; }
+
+  /* ---------- CTA band ---------- */
+  .ftr-cta {
+    position: relative;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    padding: 30px 38px; border-radius: 30px;
+    background: linear-gradient(135deg, rgba(255,180,84,.2), rgba(255,138,61,.1)), rgba(26,17,9,.85);
+    border: 1px solid rgba(255,180,84,.35);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 30px 60px -28px rgba(0,0,0,.8);
+  }
+  .ftr-cta h2 { margin: 0; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; letter-spacing: -.025em; color: #f6ecda; }
+  .ftr-cta p { margin: 6px 0 0; color: #d3c4ac; }
+  .ftr-btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 999px;
+    background: linear-gradient(135deg, #ffb454, #ff8a3d); color: #1a1109; font-weight: 600; text-decoration: none; white-space: nowrap;
+    box-shadow: 0 10px 30px -8px rgba(255,138,61,.55); transition: transform .25s, box-shadow .25s;
+  }
+  .ftr-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -8px rgba(255,138,61,.7); }
+  .ftr-btn svg { width: 18px; height: 18px; }
+
+  /* ---------- Columns ---------- */
+  .ftr-grid { display: grid; grid-template-columns: 1.4fr .8fr 1.1fr 1.1fr; gap: 48px; margin-top: 64px; padding-bottom: 64px; }
+
+  .ftr-brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: #f6ecda; }
+  .ftr-gem { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(135deg, #ffb454, #ff8a3d); color: #1a1109; box-shadow: 0 10px 24px -8px rgba(255,138,61,.6); }
+  .ftr-gem svg { width: 24px; height: 24px; }
+  .ftr-brand span { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.45rem; letter-spacing: -.02em; line-height: 1.05; }
+  .ftr-about { margin: 18px 0 22px; color: #d3c4ac; max-width: 34ch; font-size: .95rem; }
+
+  .ftr-social { display: flex; gap: 12px; list-style: none; margin: 0; padding: 0; }
+  .ftr-social a {
+    width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); color: #f6ecda;
+    transition: background .3s, color .3s, transform .3s, border-color .3s;
+  }
+  .ftr-social a:hover { background: #ffb454; color: #1a1109; border-color: #ffb454; transform: translateY(-3px); }
+  .ftr-social svg { width: 19px; height: 19px; }
+
+  .ftr-col h3 { margin: 4px 0 20px; font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.15rem; letter-spacing: -.01em; color: #f6ecda; }
+  .ftr-col h3::after { content: ""; display: block; width: 34px; height: 3px; margin-top: 10px; border-radius: 3px; background: linear-gradient(90deg, #ffb454, #ff8a3d); }
+
+  .ftr-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+  .ftr-links a { position: relative; display: inline-block; color: #d3c4ac; text-decoration: none; transition: color .25s, transform .25s; }
+  .ftr-links a::before { content: ""; position: absolute; left: -16px; top: 50%; width: 8px; height: 2px; border-radius: 2px; background: #ffb454; opacity: 0; transition: opacity .25s, left .25s; }
+  .ftr-links a:hover { color: #ffb454; transform: translateX(14px); }
+  .ftr-links a:hover::before { opacity: 1; left: -14px; }
+
+  .ftr-contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .ftr-contact li { display: flex; gap: 14px; align-items: flex-start; }
+  .ftr-ico { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 13px; background: rgba(255,180,84,.14); border: 1px solid rgba(255,180,84,.28); color: #ffb454; }
+  .ftr-ico svg { width: 18px; height: 18px; }
+  .ftr-contact small { display: block; color: #b9aa93; font-size: .8rem; }
+  .ftr-contact a { color: #f6ecda; text-decoration: none; word-break: break-word; transition: color .25s; }
+  .ftr-contact a:hover { color: #ffb454; }
+
+  .ftr-address { margin: 0; font-style: normal; color: #d3c4ac; line-height: 1.7; }
+  .ftr-map { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: #ffb454; font-weight: 600; text-decoration: none; }
+  .ftr-map svg { width: 16px; height: 16px; transition: transform .25s; }
+  .ftr-map:hover svg { transform: translateX(4px); }
+
+  /* ---------- Bottom bar ---------- */
+  .ftr-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px 28px; flex-wrap: wrap;
+    padding: 26px 0 34px; border-top: 1px dashed rgba(255,180,84,.28);
+    color: #b9aa93; font-size: .9rem;
+  }
+  .ftr-bar p { margin: 0; }
+  .ftr-legal { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; flex-wrap: wrap; }
+  .ftr-legal a { color: #d3c4ac; text-decoration: none; transition: color .25s; }
+  .ftr-legal a:hover { color: #ffb454; }
+
+  /* back to top */
+  .ftr-top {
+    position: fixed; right: 22px; bottom: 22px; z-index: 50;
+    width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 0; cursor: pointer;
+    background: linear-gradient(135deg, #ffb454, #ff8a3d); color: #1a1109;
+    box-shadow: 0 12px 28px -8px rgba(255,138,61,.65);
+    opacity: 0; translate: 0 16px; pointer-events: none; transition: opacity .35s, translate .35s, transform .25s;
+  }
+  .ftr-top.is-on { opacity: 1; translate: 0 0; pointer-events: auto; }
+  .ftr-top:hover { transform: translateY(-3px); }
+  .ftr-top svg { width: 20px; height: 20px; }
+
+  /* ---------- Reveal on scroll ---------- */
+  .ftr.ftr-js [data-ftr-rise] { opacity: 0; translate: 0 30px; transition: opacity .9s cubic-bezier(.2,.7,.2,1), translate .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--ftr-d, 0s); }
+  .ftr.ftr-js [data-ftr-rise].is-in { opacity: 1; translate: 0 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    .ftr-grid { grid-template-columns: 1fr 1fr; gap: 44px 36px; }
+  }
+  @media (max-width: 640px) {
+    .ftr-inner { padding: 48px 18px 0; }
+    .ftr-cta { padding: 24px 22px; }
+    .ftr-grid { grid-template-columns: 1fr; gap: 38px; }
+    .ftr-bar { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ftr-lights { animation: none; }
+    .ftr-mark { translate: -50% 0; }
+    .ftr.ftr-js [data-ftr-rise] { opacity: 1; translate: none; transition: none; }
+    .ftr-top { transition: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ============ COPY FROM HERE ============ -->
+<footer class="ftr" aria-label="Site footer">
+
+  <div class="ftr-lights" aria-hidden="true"></div>
+  <div class="ftr-spot" aria-hidden="true"></div>
+  <div class="ftr-mark" aria-hidden="true">Ceylon Opal</div>
+
+  <div class="ftr-inner">
+
+    <!-- call to action -->
+    <div class="ftr-cta" data-ftr-rise>
+      <div>
+        <h2>Ready for your Sri Lanka journey?</h2>
+        <p>Tell us what you love and we'll build the trip around it.</p>
+      </div>
+      <a class="ftr-btn" href="contact.html">Plan my trip
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="ftr-grid">
+
+      <!-- brand -->
+      <div class="ftr-col" data-ftr-rise style="--ftr-d:.05s">
+        <a class="ftr-brand" href="index.html" aria-label="Ceylon Opal Travels home">
+          <span class="ftr-gem" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/></svg></span>
+          <span>Ceylon Opal Travels</span>
+        </a>
+        <p class="ftr-about">Tailor-made journeys across Sri Lanka, from golden beaches and tea hills to ancient heritage and wild safaris.</p>
+        <ul class="ftr-social">
+          <li><a href="https://facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a></li>
+          <li><a href="https://instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+        </ul>
+      </div>
+
+      <!-- links -->
+      <nav class="ftr-col" aria-label="Footer links" data-ftr-rise style="--ftr-d:.12s">
+        <h3>Links</h3>
+        <ul class="ftr-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="schedule.html">Schedule</a></li>
+          <li><a href="packages.html">Tours Packages</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- contact -->
+      <div class="ftr-col" data-ftr-rise style="--ftr-d:.19s">
+        <h3>Have a question?</h3>
+        <ul class="ftr-contact">
+          <li>
+            <span class="ftr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></span>
+            <div><small>Call us</small><a href="tel:+94743757053">+94 74 375 7053</a></div>
+          </li>
+          <li>
+            <span class="ftr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></span>
+            <div><small>Email us</small><a href="mailto:ceylonopaltravels@gmail.com">ceylonopaltravels@gmail.com</a></div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- location -->
+      <div class="ftr-col" data-ftr-rise style="--ftr-d:.26s">
+        <h3>Location</h3>
+        <address class="ftr-address">
+          Ceylon Opal Travels,<br>
+          Hawpe, Imaduwa,<br>
+          Galle,<br>
+          Sri Lanka
+        </address>
+        <a class="ftr-map" href="https://www.google.com/maps/search/?api=1&query=Imaduwa%2C+Galle%2C+Sri+Lanka" target="_blank" rel="noopener">Open in Maps
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- bottom bar -->
+    <div class="ftr-bar" data-ftr-rise>
+      <p>Copyright &copy; 2026 Ceylon Opal Travels</p>
+      <ul class="ftr-legal">
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="feedback.html">Your Feedback</a></li>
+      </ul>
+    </div>
+
+  </div>
+</footer>
+
+<button class="ftr-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script>
+  (function () {
+    var ftr = document.querySelector('.ftr');
+    if (!ftr) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var topBtn = document.querySelector('.ftr-top');
+
+    /* back to top */
+    topBtn.addEventListener('click', function () { scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+
+    /* reveal on scroll */
+    if (!reduce && 'IntersectionObserver' in window) {
+      ftr.classList.add('ftr-js');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      ftr.querySelectorAll('[data-ftr-rise]').forEach(function (el) { io.observe(el); });
+    }
+
+    /* scroll: watermark slides up into view, back-to-top button appears */
+    var ticking = false;
+    function update() {
+      var r = ftr.getBoundingClientRect(), vh = innerHeight;
+      var p = Math.max(0, Math.min(1, (r.bottom - vh) / (r.height * .6)));   /* 1 = footer just entering, 0 = fully shown */
+      ftr.style.setProperty('--ftr-p', reduce ? 0 : p.toFixed(3));
+      topBtn.classList.toggle('is-on', scrollY > 600);
+      ticking = false;
+    }
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+
+    /* cursor light */
+    if (!reduce && !matchMedia('(hover: none)').matches) {
+      ftr.addEventListener('pointermove', function (e) {
+        var r = ftr.getBoundingClientRect();
+        ftr.style.setProperty('--ftr-px', (e.clientX - r.left) + 'px');
+        ftr.style.setProperty('--ftr-py', (e.clientY - r.top) + 'px');
+      });
+    }
+  })();
+</script>
+<!-- ============ COPY UNTIL HERE ============ -->
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
 
     <!-- JAVASCRIPT FILES -->
     <script src="js/jquery.min.js"></script>
